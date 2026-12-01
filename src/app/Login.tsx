@@ -77,7 +77,6 @@ export default function Login() {
 
     await saveUsers([newUser, ...users]);
 
-    // Go to the login so the new account is checked there
     setMode('login');
     setPassword('');
     setConfirmPassword('');

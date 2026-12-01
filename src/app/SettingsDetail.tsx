@@ -81,9 +81,9 @@ export default function SettingsDetail() {
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <Pressable style={styles.back} onPress={() => router.back()}>
-            <Ionicons name="chevron-back" size={18} color={theme.colors.text} />
-          </Pressable>
+          <Pressable style={styles.back} onPress={() => router.back()}
+  accessibilityRole="button" accessibilityLabel="Volver" hitSlop={8}><Ionicons name="chevron-back" size={18} color={theme.colors.text} accessible={false} />
+</Pressable>
           <Text style={styles.title}>{content.title}</Text>
         </View>
 

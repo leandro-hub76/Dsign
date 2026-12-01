@@ -1,21 +1,48 @@
+
 import { StyleSheet, Text, View } from 'react-native';
 import { theme } from '../constants/theme';
 
 const letters = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 
-type Props = { activity: boolean[] };
+type Props = {
+  activity: boolean[];
+};
 
 export default function WeekCard({ activity }: Props) {
   return (
     <View style={styles.card}>
-      <Text style={styles.title}>XP ESTA SEMANA</Text>
+      <View style={styles.heading}>
+        <Text style={styles.title}>TU ACTIVIDAD SEMANAL</Text>
+        <Text style={styles.subtitle}>
+          Días en los que has practicado
+        </Text>
+      </View>
 
       <View style={styles.row}>
         {letters.map((letter, index) => (
-          <View key={index} style={[styles.chip, activity[index] && styles.chipActive]}>
-            <Text style={[styles.chipText, activity[index] && styles.chipTextActive]}>
-              {letter}
-            </Text>
+          <View key={index} style={styles.day}>
+            <View
+              style={[
+                styles.chip,
+                activity[index] && styles.chipActive,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.chipText,
+                  activity[index] && styles.chipTextActive,
+                ]}
+              >
+                {letter}
+              </Text>
+            </View>
+
+            <View
+              style={[
+                styles.dot,
+                activity[index] && styles.dotActive,
+              ]}
+            />
           </View>
         ))}
       </View>
@@ -26,20 +53,76 @@ export default function WeekCard({ activity }: Props) {
 const styles = StyleSheet.create({
   card: {
     gap: theme.spacing.md,
-    padding: theme.spacing.xl,
-    borderRadius: 32,
-    backgroundColor: theme.colors.primary,
+    padding: theme.spacing.lg,
+    borderRadius: theme.radius.lg,
+    backgroundColor: theme.colors.card,
+    shadowColor: theme.colors.text,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 1,
   },
-  title: { fontSize: theme.text.body, fontWeight: 'bold', color: '#FFFFFF' },
-  row: { flexDirection: 'row', gap: 6 },
-  chip: {
+
+  heading: {
+    gap: 3,
+  },
+
+  title: {
+    fontSize: theme.text.body,
+    fontWeight: 'bold',
+    color: theme.colors.text,
+  },
+
+  subtitle: {
+    fontSize: theme.text.caption,
+    color: theme.colors.textSecondary,
+  },
+
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+
+  day: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 6,
-    borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.sand,
+    gap: 6,
   },
-  chipActive: { backgroundColor: theme.colors.primarySoft },
-  chipText: { fontSize: theme.text.small, color: theme.colors.text },
-  chipTextActive: { color: '#FFFFFF' },
+
+  chip: {
+    width: 34,
+    height: 34,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: theme.radius.full,
+    backgroundColor: theme.colors.track,
+    borderWidth: 1,
+    borderColor: theme.colors.primarySoft,
+  },
+
+  chipActive: {
+    backgroundColor: theme.colors.primary,
+    borderColor: theme.colors.primary,
+  },
+
+  chipText: {
+    fontSize: theme.text.small,
+    fontWeight: 'bold',
+    color: theme.colors.textSecondary,
+  },
+
+  chipTextActive: {
+    color: '#FFFFFF',
+  },
+
+  dot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: 'transparent',
+  },
+
+  dotActive: {
+    backgroundColor: theme.colors.primary,
+  },
 });

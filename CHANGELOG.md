@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.2] - 2026-12-01
+
+### Mejoras visuales
+
+- Se rediseñó la barra de navegación para mejorar su visibilidad y alinearla con la paleta de Dsign: fondo verde, iconos blancos y un contenedor blanco redondeado para la pestaña seleccionada. Se aumentó el tamaño del área de los iconos. ([Issue #24](https://github.com/leandro-hub76/Dsign/issues/24))
+- Se mejoró el contraste de los botones de llamada a la acción (CTA), con fondo y borde del color principal, texto blanco y estados de interacción más notorios. ([Issue #25](https://github.com/leandro-hub76/Dsign/issues/25))
+- Se ajustó la presentación de las tarjetas de estadísticas y de actividad semanal para mejorar la jerarquía visual y la lectura de la información.
+
 ## [1.1.1] - 2026-11-30
 
 ### Cambios
