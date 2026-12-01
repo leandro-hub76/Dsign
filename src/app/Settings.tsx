@@ -1,4 +1,6 @@
+
 import Ionicons from '@expo/vector-icons/Ionicons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, useFocusEffect } from 'expo-router';
 import Head from 'expo-router/head';
 import { useCallback, useState } from 'react';
@@ -14,9 +16,22 @@ import {
   scheduleDailyReminder,
 } from '../notifications/notifications';
 import { clearSession } from '../storage/data';
-// Time of the daily reminder (24h). For a quick test, set it 2 minutes ahead.
+
 const REMINDER_HOUR = 20;
 const REMINDER_MINUTE = 0;
+const PREFERENCES_KEY = 'dsign-settings-preferences';
+
+type Preferences = {
+  streakAlerts: boolean;
+  newCourses: boolean;
+  sounds: boolean;
+};
+
+const defaultPreferences: Preferences = {
+  streakAlerts: true,
+  newCourses: true,
+  sounds: true,
+};
 
 export default function Settings() {
   const [dailyReminder, setDailyReminder] = useState(false);
@@ -26,13 +41,49 @@ export default function Settings() {
 
   useFocusEffect(
     useCallback(() => {
-      async function fetchReminder() {
-        const saved = await loadReminder();
-        setDailyReminder(saved !== null);
+      let active = true;
+
+      async function fetchSettings() {
+        try {
+          const [reminder, saved] = await Promise.all([
+            loadReminder(),
+            AsyncStorage.getItem(PREFERENCES_KEY),
+          ]);
+
+          const preferences = saved
+            ? { ...defaultPreferences, ...JSON.parse(saved) }
+            : defaultPreferences;
+
+          if (active) {
+            setDailyReminder(reminder !== null);
+            setStreakAlerts(preferences.streakAlerts);
+            setNewCourses(preferences.newCourses);
+            setSounds(preferences.sounds);
+          }
+        } catch {
+          Alert.alert('Error', 'No se pudieron cargar los ajustes.');
+        }
       }
-      fetchReminder();
+
+      fetchSettings();
+
+      return () => {
+        active = false;
+      };
     }, [])
   );
+
+  async function savePreferences(next: Partial<Preferences>) {
+    const saved = await AsyncStorage.getItem(PREFERENCES_KEY);
+    const current = saved
+      ? { ...defaultPreferences, ...JSON.parse(saved) }
+      : defaultPreferences;
+
+    await AsyncStorage.setItem(
+      PREFERENCES_KEY,
+      JSON.stringify({ ...current, ...next })
+    );
+  }
 
   async function handleDailyReminder(value: boolean) {
     if (!value) {
@@ -42,16 +93,22 @@ export default function Settings() {
     }
 
     const allowed = await askNotificationPermission();
+
     if (!allowed) {
-      const message =
+      Alert.alert(
+        'Notificaciones desactivadas',
         Platform.OS === 'web'
-          ? 'Las notificaciones no funcionan en el navegador. Pruébalo en tu celular.'
-          : 'Activa los permisos de notificaciones para Dsign en los ajustes del celular.';
-      Alert.alert('No se pudo activar', message);
+          ? 'Prueba esta función desde tu celular.'
+          : 'Activa los permisos de notificaciones en los ajustes del celular.'
+      );
       return;
     }
 
-    const reminder = await scheduleDailyReminder(REMINDER_HOUR, REMINDER_MINUTE);
+    const reminder = await scheduleDailyReminder(
+      REMINDER_HOUR,
+      REMINDER_MINUTE
+    );
+
     setDailyReminder(reminder !== null);
   }
 
@@ -72,13 +129,13 @@ export default function Settings() {
   return (
     <SafeAreaView style={styles.screen}>
       <Head>
-  <title>Configuración - Personaliza tu Experiencia</title>
-  <meta
-    name="description"
-    content="Personaliza tu cuenta, administra tus preferencias y configura tu experiencia de aprendizaje."
-  />
-</Head>
-      <ScrollView contentContainerStyle={styles.content}>
+        <title>Configuración - Dsign</title>
+      </Head>
+
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.header}>
           <Pressable style={styles.back} onPress={() => router.back()}>
             <Ionicons name="chevron-back" size={18} color={theme.colors.text} />
@@ -91,9 +148,24 @@ export default function Settings() {
         <SettingsSection
           title="CUENTA"
           rows={[
-            { id: 'dsign', icon: 'sparkles-outline', label: 'Dsign', onPress: () => { } },
-            { id: 'password', icon: 'key-outline', label: 'Cambiar contraseña', onPress: () => { } },
-            { id: 'email', icon: 'mail-outline', label: 'Correo electrónico', onPress: () => { } },
+            {
+              id: 'dsign',
+              icon: 'sparkles-outline',
+              label: 'Dsign',
+              onPress: () => router.push('/SettingsDetail?section=about'),
+            },
+            {
+              id: 'password',
+              icon: 'key-outline',
+              label: 'Cambiar contraseña',
+              onPress: () => router.push('/SettingsDetail?section=password'),
+            },
+            {
+              id: 'email',
+              icon: 'mail-outline',
+              label: 'Correo electrónico',
+              onPress: () => router.push('/SettingsDetail?section=email'),
+            },
           ]}
         />
 
@@ -112,14 +184,20 @@ export default function Settings() {
               icon: 'flame-outline',
               label: 'Alertas de racha',
               switchValue: streakAlerts,
-              onSwitchChange: setStreakAlerts,
+              onSwitchChange: async (value) => {
+                setStreakAlerts(value);
+                await savePreferences({ streakAlerts: value });
+              },
             },
             {
               id: 'courses',
               icon: 'albums-outline',
               label: 'Nuevos cursos',
               switchValue: newCourses,
-              onSwitchChange: setNewCourses,
+              onSwitchChange: async (value) => {
+                setNewCourses(value);
+                await savePreferences({ newCourses: value });
+              },
             },
           ]}
         />
@@ -127,13 +205,22 @@ export default function Settings() {
         <SettingsSection
           title="PREFERENCIAS"
           rows={[
-            { id: 'language', icon: 'globe-outline', label: 'Idioma', value: 'Español', onPress: () => { } },
+            {
+              id: 'language',
+              icon: 'globe-outline',
+              label: 'Idioma',
+              value: 'Español',
+              onPress: () => router.push('/SettingsDetail?section=language'),
+            },
             {
               id: 'sounds',
               icon: 'volume-medium-outline',
               label: 'Sonidos',
               switchValue: sounds,
-              onSwitchChange: setSounds,
+              onSwitchChange: async (value) => {
+                setSounds(value);
+                await savePreferences({ sounds: value });
+              },
             },
           ]}
         />
@@ -141,20 +228,35 @@ export default function Settings() {
         <SettingsSection
           title="AYUDA Y SOPORTE"
           rows={[
-            { id: 'help', icon: 'help-circle-outline', label: 'Centro de ayuda', onPress: () => { } },
-            { id: 'report', icon: 'warning-outline', label: 'Reportar un problema', onPress: () => { } },
-            { id: 'terms', icon: 'document-text-outline', label: 'Términos y condiciones', onPress: () => { } },
-            { id: 'privacy', icon: 'lock-closed-outline', label: 'Política de privacidad', onPress: () => { } },
+            {
+              id: 'help',
+              icon: 'help-circle-outline',
+              label: 'Centro de ayuda',
+              onPress: () => router.push('/SettingsDetail?section=help'),
+            },
+            {
+              id: 'report',
+              icon: 'warning-outline',
+              label: 'Reportar un problema',
+              onPress: () => router.push('/SettingsDetail?section=report'),
+            },
+            {
+              id: 'terms',
+              icon: 'document-text-outline',
+              label: 'Términos y condiciones',
+              onPress: () => router.push('/SettingsDetail?section=terms'),
+            },
+            {
+              id: 'privacy',
+              icon: 'lock-closed-outline',
+              label: 'Política de privacidad',
+              onPress: () => router.push('/SettingsDetail?section=privacy'),
+            },
           ]}
         />
 
-        <SettingsSection
-          title="Sobre la app"
-          rows={[{ id: 'about', icon: 'sparkles-outline', label: 'Dsign', value: 'v1.0.0', showChevron: false }]}
-        />
-
         <Pressable style={styles.logout} onPress={handleLogout}>
-          <Text style={styles.logoutText}>Cerrar Sesión</Text>
+          <Text style={styles.logoutText}>Cerrar sesión</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>
@@ -162,9 +264,19 @@ export default function Settings() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: theme.colors.background },
-  content: { padding: theme.spacing.xl, gap: theme.spacing.lg },
-  header: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
+  screen: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
+  },
+  content: {
+    padding: theme.spacing.xl,
+    gap: theme.spacing.lg,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: theme.spacing.sm,
+  },
   back: {
     width: 36,
     height: 36,
@@ -173,12 +285,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  title: { fontSize: theme.text.title, fontWeight: 'bold', color: theme.colors.text },
+  title: {
+    fontSize: theme.text.title,
+    fontWeight: 'bold',
+    color: theme.colors.text,
+  },
   logout: {
     paddingVertical: theme.spacing.md,
     borderRadius: theme.radius.md,
     alignItems: 'center',
     backgroundColor: theme.colors.danger,
   },
-  logoutText: { fontSize: theme.text.body, fontWeight: 'bold', color: '#FFFFFF' },
+  logoutText: {
+    fontSize: theme.text.body,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
 });
