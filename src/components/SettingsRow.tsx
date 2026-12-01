@@ -31,8 +31,23 @@ export default function SettingsRow({
       style={[styles.row, !isLast && styles.divider]}
       onPress={onPress}
       disabled={hasSwitch || onPress === undefined}
+      accessible={!hasSwitch && onPress !== undefined}
+      accessibilityRole={
+        !hasSwitch && onPress !== undefined ? 'button' : undefined
+      }
+      accessibilityLabel={
+        !hasSwitch
+          ? `${label}${value ? `, ${value}` : ''}`
+          : undefined
+      }
     >
-      <Ionicons name={icon} size={20} color={theme.colors.text} />
+      <Ionicons
+        name={icon}
+        size={20}
+        color={theme.colors.text}
+        accessible={false}
+      />
+
       <Text style={styles.label}>{label}</Text>
 
       {value && <Text style={styles.value}>{value}</Text>}
@@ -41,13 +56,24 @@ export default function SettingsRow({
         <Switch
           value={switchValue}
           onValueChange={onSwitchChange}
-          trackColor={{ false: theme.colors.track, true: theme.colors.primary }}
+          accessibilityLabel={label}
+          accessibilityHint={`Activa o desactiva ${label.toLowerCase()}`}
+          accessibilityState={{ checked: Boolean(switchValue) }}
+          trackColor={{
+            false: theme.colors.track,
+            true: theme.colors.primary,
+          }}
           thumbColor="#FFFFFF"
         />
       )}
 
       {!hasSwitch && showChevron && (
-        <Ionicons name="chevron-forward" size={16} color={theme.colors.text} />
+        <Ionicons
+          name="chevron-forward"
+          size={16}
+          color={theme.colors.text}
+          accessible={false}
+        />
       )}
     </Pressable>
   );
@@ -61,7 +87,18 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.sm,
     paddingHorizontal: theme.spacing.md,
   },
-  divider: { borderBottomWidth: 1, borderBottomColor: theme.colors.divider },
-  label: { flex: 1, fontSize: theme.text.body, fontWeight: '600', color: theme.colors.text },
-  value: { fontSize: theme.text.caption, color: theme.colors.textSecondary },
+  divider: {
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.divider,
+  },
+  label: {
+    flex: 1,
+    fontSize: theme.text.body,
+    fontWeight: '600',
+    color: theme.colors.text,
+  },
+  value: {
+    fontSize: theme.text.caption,
+    color: theme.colors.textSecondary,
+  },
 });

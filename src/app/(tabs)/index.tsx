@@ -21,11 +21,10 @@ import StatBox from '../../components/StatBox';
 import WeekCard from '../../components/WeekCard';
 import { theme } from '../../constants/theme';
 import { loadSession, User } from '../../storage/data';
-// ANIMACIÓN FADE IN
+
 const enter = (index: number) =>
   FadeInDown.delay(index * 100).duration(450);
 
-// DATOS DE LA SIGUIENTE LECCIÓN
 const nextLesson = {
   symbol: 'Aa',
   number: 3,
@@ -34,7 +33,6 @@ const nextLesson = {
   minutes: 12,
 };
 
-// TIPO DE ESTADÍSTICAS
 type Stat = {
   id: string;
   icon: keyof typeof Ionicons.glyphMap;
@@ -43,7 +41,6 @@ type Stat = {
   label: string;
 };
 
-// ESTADÍSTICAS
 const stats: Stat[] = [
   {
     id: 'streak',
@@ -68,7 +65,6 @@ const stats: Stat[] = [
   },
 ];
 
-// ACTIVIDAD SEMANAL
 const weekActivity = [
   true,
   true,
@@ -79,7 +75,6 @@ const weekActivity = [
   false,
 ];
 
-// CURSOS EN PROGRESO
 const inProgress = [
   {
     id: 'color',
@@ -119,17 +114,14 @@ const inProgress = [
   },
 ];
 
-// PANTALLA PRINCIPAL
 export default function Home() {
 
   const [user, setUser] = useState<User | null>(null);
 
-  // IR A LA LECCIÓN
   const handleContinue = () => {
     router.push('/lesson');
   };
 
-  // OBTENER EL USUARIO
   useFocusEffect(
     useCallback(() => {
       async function fetchUser() {
@@ -156,20 +148,14 @@ export default function Home() {
   <title>Inicio - Aprende Diseño UI/UX y Tipografía</title>
   <meta
     name="description"
-    content="Continúa tus lecciones de diseño, color, tipografía y branding. Revisa tu racha diaria y progreso."
-  />
+    content="Continúa tus lecciones de diseño, color, tipografía y branding. Revisa tu racha diaria y progreso." />
 </Head>
       <ScrollView
         contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-
-        {/* HEADER */}
+        showsVerticalScrollIndicator={false} >
         <Animated.View entering={enter(0)}>
           <Header />
         </Animated.View>
-
-        {/* BIENVENIDA */}
         <Animated.View entering={enter(1)}>
           <Text style={styles.welcome}>
             Bienvenido de vuelta
@@ -246,7 +232,6 @@ export default function Home() {
   );
 }
 
-// ESTILOS
 const styles = StyleSheet.create({
 
   screen: {
@@ -283,5 +268,4 @@ const styles = StyleSheet.create({
     fontSize: theme.text.body,
     color: theme.colors.textSecondary,
   },
-
 });

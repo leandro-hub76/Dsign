@@ -1,27 +1,53 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
-type Props = { label: string; onPress: () => void };
-export default function Button({ label, onPress }: Props) {
-return (
-<Pressable onPress={onPress} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-<Text style={styles.label}>{label}</Text>
-</Pressable>
 
-);
+import { Pressable, StyleSheet, Text } from 'react-native';
+import { theme } from '../constants/theme';
+
+type Props = {
+  label: string;
+  onPress: () => void;
+};
+
+export default function Button({ label, onPress }: Props) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.button,
+        pressed && styles.pressed,
+      ]}
+    >
+      <Text style={styles.label}>{label}</Text>
+    </Pressable>
+  );
 }
+
 const styles = StyleSheet.create({
-// Select your button in Figma and fill each value with a theme key.
-button: {
-backgroundColor: "#4F5D39", // Fill → theme.colors
-paddingVertical: 10, // Auto layout → vertical padding → theme.spacing
-paddingHorizontal: 10, // Auto layout → horizontal padding → theme.spacing
-borderRadius: 16, // Corner radius → theme.radius
-alignItems: 'center',
-},
-pressed: { opacity: 0.8, transform: [{ scale: 0.98 }] },
-// Select the button text in Figma.
-label: {
-fontSize: 16, // Typography → Font size → theme.text
-fontWeight: 'normal', // Typography → weight: 'normal', '500', '600' or 'bold'
-color: '#ffffff', // Fill of the text → theme.colors
-},
+  button: {
+    minHeight: 50,
+    backgroundColor: theme.colors.primary,
+    borderWidth: 1,
+    borderColor: theme.colors.primary,
+    paddingVertical: theme.spacing.md,
+    paddingHorizontal: theme.spacing.lg,
+    borderRadius: theme.radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: theme.colors.text,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  pressed: {
+    backgroundColor: theme.colors.text,
+    borderColor: theme.colors.text,
+    transform: [{ scale: 0.98 }],
+  },
+  label: {
+    fontSize: theme.text.body,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    letterSpacing: 0.2,
+  },
 });

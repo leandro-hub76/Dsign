@@ -34,6 +34,10 @@ const styles = StyleSheet.create({
     padding: theme.spacing.sm,
     borderRadius: theme.radius.lg,
     backgroundColor: theme.colors.card,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 1,
   },
   badge: {
     alignSelf: 'flex-start',

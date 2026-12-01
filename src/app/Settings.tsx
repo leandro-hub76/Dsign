@@ -128,18 +128,20 @@ export default function Settings() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <Head>
-        <title>Configuración - Dsign</title>
+            <Head>
+        <title>Configuración - Diseño</title>
+        <meta
+          name="description"
+          content="Configura según tus preferencias" />
       </Head>
 
       <ScrollView
         contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
+        showsVerticalScrollIndicator={false} >
         <View style={styles.header}>
-          <Pressable style={styles.back} onPress={() => router.back()}>
-            <Ionicons name="chevron-back" size={18} color={theme.colors.text} />
-          </Pressable>
+          <Pressable  style={styles.back}  onPress={() => router.back()}
+  accessibilityRole="button" accessibilityLabel="Volver" hitSlop={8}><Ionicons name="chevron-back" size={18} color={theme.colors.text} accessible={false} />
+</Pressable>
           <Text style={styles.title}>Configuración</Text>
         </View>
 
@@ -255,9 +257,13 @@ export default function Settings() {
           ]}
         />
 
-        <Pressable style={styles.logout} onPress={handleLogout}>
-          <Text style={styles.logoutText}>Cerrar sesión</Text>
-        </Pressable>
+<Pressable
+  style={styles.logout}
+  onPress={handleLogout}
+  accessibilityRole="button"
+  accessibilityLabel="Cerrar sesión">
+  <Text style={styles.logoutText}>Cerrar sesión</Text>
+</Pressable>
       </ScrollView>
     </SafeAreaView>
   );

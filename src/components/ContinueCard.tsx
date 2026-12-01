@@ -45,6 +45,10 @@ const styles = StyleSheet.create({
     padding: theme.spacing.md,
     borderRadius: theme.radius.lg,
     backgroundColor: theme.colors.card,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 1,
   },
   top: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
   icon: {

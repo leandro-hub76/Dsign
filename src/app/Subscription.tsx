@@ -17,6 +17,7 @@ export default function Subscription() {
   />
 </Head>
       <ScrollView contentContainerStyle={styles.content}>
+        
         <SubscriptionHeader />
         <SubscriptionBenefits />
         <SubscriptionPlans />
