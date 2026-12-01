@@ -1,3 +1,4 @@
+
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -16,25 +17,33 @@ export default function Header() {
         const results = await loadResults();
         setStreak(calculateStreak(results));
       }
+
       fetchStreak();
     }, [])
   );
 
   return (
     <View style={styles.header}>
-      <View style={styles.brand}>
-        <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
-        <Text style={styles.name}>Dsign</Text>
-      </View>
+      <Image
+        source={require('../../assets/images/logo.png')}
+        style={styles.logo}
+        resizeMode="contain"
+      />
 
       <View style={styles.stats}>
         <View style={styles.pill}>
           <Ionicons name="water" size={20} color="#FFFFFF" />
           <Text style={styles.pillNumber}>{streak}</Text>
         </View>
+
         <View style={styles.pill}>
           {hearts.map((heart) => (
-            <Ionicons key={heart} name="heart" size={16} color="#FFFFFF" />
+            <Ionicons
+              key={heart}
+              name="heart"
+              size={16}
+              color="#FFFFFF"
+            />
           ))}
         </View>
       </View>
@@ -43,11 +52,19 @@ export default function Header() {
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
-  logo: { width: 40, height: 40, borderRadius: theme.radius.full },
-  name: { fontSize: theme.text.title, fontWeight: 'bold', color: theme.colors.primary },
-  stats: { flexDirection: 'row', gap: theme.spacing.sm },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  logo: {
+    width: 58,
+    height: 58,
+  },
+  stats: {
+    flexDirection: 'row',
+    gap: theme.spacing.sm,
+  },
   pill: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -57,5 +74,9 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.full,
     backgroundColor: theme.colors.primary,
   },
-  pillNumber: { fontSize: theme.text.title, fontWeight: 'bold', color: '#FFFFFF' },
+  pillNumber: {
+    fontSize: theme.text.title,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+  },
 });
