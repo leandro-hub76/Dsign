@@ -21,11 +21,10 @@ import StatBox from '../../components/StatBox';
 import WeekCard from '../../components/WeekCard';
 import { theme } from '../../constants/theme';
 import { loadSession, User } from '../../storage/data';
-// ANIMACIÓN FADE IN
+
 const enter = (index: number) =>
   FadeInDown.delay(index * 100).duration(450);
 
-// DATOS DE LA SIGUIENTE LECCIÓN
 const nextLesson = {
   symbol: 'Aa',
   number: 3,
@@ -34,7 +33,6 @@ const nextLesson = {
   minutes: 12,
 };
 
-// TIPO DE ESTADÍSTICAS
 type Stat = {
   id: string;
   icon: keyof typeof Ionicons.glyphMap;
@@ -43,7 +41,6 @@ type Stat = {
   label: string;
 };
 
-// ESTADÍSTICAS
 const stats: Stat[] = [
   {
     id: 'streak',
@@ -68,7 +65,6 @@ const stats: Stat[] = [
   },
 ];
 
-// ACTIVIDAD SEMANAL
 const weekActivity = [
   true,
   true,
@@ -79,7 +75,6 @@ const weekActivity = [
   false,
 ];
 
-// CURSOS EN PROGRESO
 const inProgress = [
   {
     id: 'color',
@@ -119,17 +114,14 @@ const inProgress = [
   },
 ];
 
-// PANTALLA PRINCIPAL
 export default function Home() {
 
   const [user, setUser] = useState<User | null>(null);
 
-  // IR A LA LECCIÓN
   const handleContinue = () => {
     router.push('/lesson');
   };
 
-  // OBTENER EL USUARIO
   useFocusEffect(
     useCallback(() => {
       async function fetchUser() {
@@ -164,12 +156,10 @@ export default function Home() {
         showsVerticalScrollIndicator={false}
       >
 
-        {/* HEADER */}
         <Animated.View entering={enter(0)}>
           <Header />
         </Animated.View>
 
-        {/* BIENVENIDA */}
         <Animated.View entering={enter(1)}>
           <Text style={styles.welcome}>
             Bienvenido de vuelta
@@ -179,8 +169,6 @@ export default function Home() {
             {user?.username}
           </Text>
         </Animated.View>
-
-        {/* NIVEL */}
         <Animated.View entering={enter(2)}>
           <LevelCard
             level={8}
@@ -188,7 +176,6 @@ export default function Home() {
           />
         </Animated.View>
 
-        {/* CONTINUAR LECCIÓN */}
         <Animated.View entering={enter(3)}>
           <ContinueCard
             {...nextLesson}
@@ -196,7 +183,6 @@ export default function Home() {
           />
         </Animated.View>
 
-        {/* ESTADÍSTICAS */}
         <Animated.View
           entering={enter(4)}
           style={styles.statsRow}
@@ -212,12 +198,10 @@ export default function Home() {
           ))}
         </Animated.View>
 
-        {/* ACTIVIDAD SEMANAL */}
         <Animated.View entering={enter(5)}>
           <WeekCard activity={weekActivity} />
         </Animated.View>
 
-        {/* CURSOS EN PROGRESO */}
         <View style={styles.section}>
 
           <Animated.View entering={enter(6)}>
@@ -246,7 +230,6 @@ export default function Home() {
   );
 }
 
-// ESTILOS
 const styles = StyleSheet.create({
 
   screen: {
@@ -283,5 +266,4 @@ const styles = StyleSheet.create({
     fontSize: theme.text.body,
     color: theme.colors.textSecondary,
   },
-
 });

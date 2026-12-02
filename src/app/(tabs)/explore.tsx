@@ -102,7 +102,6 @@ const categoryRows = [
   ],
 ];
 
-// TIPO DE CURSO
 type Course = {
   id: string;
   title: string;
@@ -112,7 +111,6 @@ type Course = {
   icon?: ReactNode;
 };
 
-// CURSOS
 const courses: Course[] = [
   {
     id: 'color-theory',
@@ -160,15 +158,12 @@ const courses: Course[] = [
   },
 ];
 
-// PANTALLA EXPLORAR
 export default function Explore() {
 
   const [query, setQuery] = useState('');
 
-  // COMPROBAR SI EL USUARIO ESTÁ BUSCANDO
   const isSearching = query.trim() !== '';
 
-  // FILTRAR CURSOS
   const filtered = courses.filter((course) =>
     course.title
       .toLowerCase()
@@ -193,12 +188,10 @@ export default function Explore() {
         showsVerticalScrollIndicator={false}
       >
 
-        {/* HEADER */}
         <Animated.View entering={enter(0)}>
           <Header />
         </Animated.View>
 
-        {/* BUSCADOR */}
         <Animated.View entering={enter(1)}>
           <SearchBar
             value={query}
@@ -206,7 +199,6 @@ export default function Explore() {
           />
         </Animated.View>
 
-        {/* CATEGORÍAS */}
         {!isSearching && (
           <View style={styles.section}>
 
@@ -241,7 +233,6 @@ export default function Explore() {
           </View>
         )}
 
-        {/* CURSOS POPULARES */}
         <View style={styles.section}>
 
           <Animated.View
@@ -257,7 +248,6 @@ export default function Explore() {
             </Text>
           </Animated.View>
 
-          {/* LISTA DE CURSOS */}
           {filtered.map((course, index) => (
             <Animated.View
               key={course.id}
@@ -285,7 +275,6 @@ export default function Explore() {
             </Animated.View>
           ))}
 
-          {/* SIN RESULTADOS */}
           {filtered.length === 0 && (
             <Animated.View entering={FadeInDown}>
               <Text style={styles.empty}>
@@ -300,8 +289,6 @@ export default function Explore() {
     </SafeAreaView>
   );
 }
-
-// ESTILOS
 const styles = StyleSheet.create({
 
   screen: {
