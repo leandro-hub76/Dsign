@@ -9,6 +9,7 @@ import LessonIntro from '../components/LessonIntro';
 import LessonResult from '../components/LessonResult';
 import OptionCard, { OptionState } from '../components/OptionCard';
 import QuizHeader from '../components/QuizHeader';
+import { lessons } from '../storage/lessons';
 import { theme } from '../constants/theme';
 import { LessonResult as SavedResult, loadResults, saveResults, today } from '../storage/data';
 type Option = { id: string; label?: string; swatches?: string[] };
@@ -20,7 +21,7 @@ type Question = {
   options: Option[];
 };
 
-const LESSON_ID = 'color';
+const LESSON_ID = lessons[0].id;
 
 const questions: Question[] = [
   {
