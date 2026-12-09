@@ -1,6 +1,12 @@
 # Changelog
-## [1.1.4] 
 
+## [1.2.0] 
+
+### Mejoras
+
+- Se conectó la pantalla «Mi progreso»: ahora se abre desde Perfil y desde cada curso de «En curso» en Inicio, con botón para volver y un mensaje cuando todavía no hay lecciones. ([Issue #42](https://github.com/leandro-hub76/Dsign/issues/42))
+
+## [1.1.4] 
 
 ### Correcciones
 

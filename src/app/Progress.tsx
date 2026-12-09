@@ -93,7 +93,7 @@ export default function Progress() {
 
               <View style={styles.resultInfo}>
                 <Text style={styles.resultTitle}>
-                  Lección de {item.lessonId}
+                  Lección de {courseNames[item.lessonId] ?? item.lessonId}
                 </Text>
                 <Text style={styles.resultDate}>{item.date}</Text>
               </View>
