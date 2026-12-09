@@ -20,18 +20,11 @@ import StatBox from '../../components/StatBox';
 import WeekCard from '../../components/WeekCard';
 import { theme } from '../../constants/theme';
 import { LessonResult, loadResults, loadSession, User } from '../../storage/data';
+import { lessons } from '../../storage/lessons';
 import { getSummary } from '../../storage/progress';
 
 const enter = (index: number) =>
   FadeInDown.delay(index * 100).duration(450);
-
-const nextLesson = {
-  symbol: 'Aa',
-  number: 3,
-  topic: 'Tipografía',
-  title: 'Reglas de Tipografía',
-  minutes: 12,
-};
 
 type Stat = {
   id: string;
@@ -47,6 +40,12 @@ export default function Home() {
   const [results, setResults] = useState<LessonResult[]>([]);
 
   const summary = getSummary(results);
+
+  // La lección que se anuncia es la misma que abre /lesson
+  const lastLessonId = results[0]?.lessonId;
+  const nextLesson =
+    lessons.find((lesson) => lesson.id === lastLessonId) ?? lessons[0];
+  const hasStarted = results.length > 0;
 
   const stats: Stat[] = [
     {
@@ -121,6 +120,7 @@ export default function Home() {
           </Text>
         </Animated.View>
 
+        {/* NIVEL */}
         <Animated.View entering={enter(2)}>
           <LevelCard
             level={summary.level}
@@ -128,13 +128,20 @@ export default function Home() {
           />
         </Animated.View>
 
+        {/* CONTINUAR LECCIÓN */}
         <Animated.View entering={enter(3)}>
           <ContinueCard
-            {...nextLesson}
+            symbol={nextLesson.symbol}
+            number={nextLesson.number}
+            topic={nextLesson.topic}
+            title={nextLesson.title}
+            minutes={nextLesson.minutes}
+            buttonLabel={hasStarted ? 'Practicar de nuevo' : 'Empezar lección'}
             onContinue={handleContinue}
           />
         </Animated.View>
 
+        {/* ESTADÍSTICAS */}
         <Animated.View
           entering={enter(4)}
           style={styles.statsRow}
@@ -150,10 +157,12 @@ export default function Home() {
           ))}
         </Animated.View>
 
+        {/* ACTIVIDAD SEMANAL */}
         <Animated.View entering={enter(5)}>
           <WeekCard activity={summary.week} />
         </Animated.View>
 
+        {/* CURSOS EN PROGRESO */}
         <View style={styles.section}>
 
           <Animated.View entering={enter(6)}>

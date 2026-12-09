@@ -8,6 +8,7 @@ type Props = {
   topic: string;
   title: string;
   minutes: number;
+  buttonLabel?: string;
   onContinue: () => void;
 };
 
@@ -17,6 +18,7 @@ export default function ContinueCard({
   topic,
   title,
   minutes,
+  buttonLabel = 'Continuar lección',
   onContinue,
 }: Props) {
   return (
@@ -34,7 +36,7 @@ export default function ContinueCard({
         <Text style={styles.time}>~{minutes} min</Text>
       </View>
 
-      <Button label="Continuar lección" onPress={onContinue} />
+      <Button label={buttonLabel} onPress={onContinue} />
     </View>
   );
 }

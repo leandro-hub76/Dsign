@@ -1,4 +1,11 @@
 # Changelog
+## [1.1.4] 
+
+
+### Correcciones
+
+- La tarjeta «Continuar lección» de Inicio ya no anuncia una lección que no existe: muestra y abre la lección real (Teoría del color). El botón dice «Empezar lección» al inicio y «Practicar de nuevo» después. ([Issue #40](https://github.com/leandro-hub76/Dsign/issues/40))
+
 ## [1.1.3] 
 
 ### Correcciones
