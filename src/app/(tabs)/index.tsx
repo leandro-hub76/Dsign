@@ -1,5 +1,4 @@
 
-import Feather from '@expo/vector-icons/Feather';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -20,7 +19,8 @@ import ProgressRow from '../../components/ProgressRow';
 import StatBox from '../../components/StatBox';
 import WeekCard from '../../components/WeekCard';
 import { theme } from '../../constants/theme';
-import { loadSession, User } from '../../storage/data';
+import { LessonResult, loadResults, loadSession, User } from '../../storage/data';
+import { getSummary } from '../../storage/progress';
 
 const enter = (index: number) =>
   FadeInDown.delay(index * 100).duration(450);
@@ -41,82 +41,36 @@ type Stat = {
   label: string;
 };
 
-const stats: Stat[] = [
-  {
-    id: 'streak',
-    icon: 'flame',
-    value: 14,
-    unit: 'días',
-    label: 'RACHA',
-  },
-  {
-    id: 'today',
-    icon: 'flash',
-    value: 220,
-    unit: 'XP',
-    label: 'HOY',
-  },
-  {
-    id: 'month',
-    icon: 'book',
-    value: 4,
-    unit: 'lec.',
-    label: 'ESTE MES',
-  },
-];
-
-const weekActivity = [
-  true,
-  true,
-  true,
-  false,
-  false,
-  false,
-  false,
-];
-
-const inProgress = [
-  {
-    id: 'color',
-    name: 'Color',
-    progress: 45,
-    icon: (
-      <Ionicons
-        name="color-palette"
-        size={32}
-        color="#FFFFFF"
-      />
-    ),
-  },
-  {
-    id: 'uiux',
-    name: 'UI-UX',
-    progress: 60,
-    icon: (
-      <Feather
-        name="layers"
-        size={32}
-        color="#FFFFFF"
-      />
-    ),
-  },
-  {
-    id: 'brand',
-    name: 'Marca y branding',
-    progress: 20,
-    icon: (
-      <Ionicons
-        name="document-text-outline"
-        size={32}
-        color="#FFFFFF"
-      />
-    ),
-  },
-];
-
 export default function Home() {
 
   const [user, setUser] = useState<User | null>(null);
+  const [results, setResults] = useState<LessonResult[]>([]);
+
+  const summary = getSummary(results);
+
+  const stats: Stat[] = [
+    {
+      id: 'streak',
+      icon: 'flame',
+      value: summary.streak,
+      unit: summary.streak === 1 ? 'día' : 'días',
+      label: 'RACHA',
+    },
+    {
+      id: 'today',
+      icon: 'flash',
+      value: summary.xpToday,
+      unit: 'XP',
+      label: 'HOY',
+    },
+    {
+      id: 'month',
+      icon: 'book',
+      value: summary.monthLessons,
+      unit: 'lec.',
+      label: 'ESTE MES',
+    },
+  ];
 
   const handleContinue = () => {
     router.push('/lesson');
@@ -133,6 +87,7 @@ export default function Home() {
         }
 
         setUser(session);
+        setResults(await loadResults());
       }
 
       fetchUser();
@@ -166,15 +121,13 @@ export default function Home() {
           </Text>
         </Animated.View>
 
-        {/* NIVEL */}
         <Animated.View entering={enter(2)}>
           <LevelCard
-            level={8}
-            filled={5}
+            level={summary.level}
+            filled={summary.filled}
           />
         </Animated.View>
 
-        {/* CONTINUAR LECCIÓN */}
         <Animated.View entering={enter(3)}>
           <ContinueCard
             {...nextLesson}
@@ -182,7 +135,6 @@ export default function Home() {
           />
         </Animated.View>
 
-        {/* ESTADÍSTICAS */}
         <Animated.View
           entering={enter(4)}
           style={styles.statsRow}
@@ -198,12 +150,10 @@ export default function Home() {
           ))}
         </Animated.View>
 
-        {/* ACTIVIDAD SEMANAL */}
         <Animated.View entering={enter(5)}>
-          <WeekCard activity={weekActivity} />
+          <WeekCard activity={summary.week} />
         </Animated.View>
 
-        {/* CURSOS EN PROGRESO */}
         <View style={styles.section}>
 
           <Animated.View entering={enter(6)}>
@@ -212,18 +162,38 @@ export default function Home() {
             </Text>
           </Animated.View>
 
-          {inProgress.map((course, index) => (
+          {summary.courses.length > 0 ? (
+            summary.courses.map((course, index) => (
+              <Animated.View
+                key={course.id}
+                entering={enter(index + 7)}
+              >
+                <ProgressRow
+                  name={course.name}
+                  progress={course.progress}
+                  icon={
+                    <Ionicons
+                      name="color-palette"
+                      size={32}
+                      color={theme.colors.card}
+                    />
+                  }
+                />
+              </Animated.View>
+            ))
+          ) : (
             <Animated.View
-              key={course.id}
-              entering={enter(index + 7)}
+              entering={enter(7)}
+              style={styles.empty}
             >
-              <ProgressRow
-                name={course.name}
-                progress={course.progress}
-                icon={course.icon}
-              />
+              <Text style={styles.emptyTitle}>
+                Todavía no empiezas ningún curso
+              </Text>
+              <Text style={styles.emptyText}>
+                Completa tu primera lección y tu avance aparecerá aquí.
+              </Text>
             </Animated.View>
-          ))}
+          )}
 
         </View>
 
@@ -266,6 +236,24 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     fontSize: theme.text.body,
+    color: theme.colors.textSecondary,
+  },
+
+  empty: {
+    gap: theme.spacing.xs,
+    padding: theme.spacing.lg,
+    borderRadius: theme.radius.lg,
+    backgroundColor: theme.colors.card,
+  },
+
+  emptyTitle: {
+    fontSize: theme.text.subtitle,
+    fontWeight: 'bold',
+    color: theme.colors.text,
+  },
+
+  emptyText: {
+    fontSize: theme.text.small,
     color: theme.colors.textSecondary,
   },
 });

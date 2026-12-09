@@ -1,4 +1,10 @@
 # Changelog
+## [1.1.3] 
+
+### Correcciones
+
+- Inicio muestra el progreso real del usuario (racha, XP, nivel, actividad semanal y cursos en curso) calculado con sus resultados guardados, en lugar de valores fijos. La racha de Inicio y la del encabezado ahora coinciden, y un usuario nuevo ve todo en cero. ([Issue #46](https://github.com/leandro-hub76/Dsign/issues/46))
+
 
 ## [1.1.2] 
 
