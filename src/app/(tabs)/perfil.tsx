@@ -1,7 +1,9 @@
+import { router } from 'expo-router';
 import Head from 'expo-router/head';
 import { ScrollView, StyleSheet } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Button from '../../components/Button';
 import Header from '../../components/Header';
 import LessonStats from '../../components/LessonStats';
 import PremiumCard from '../../components/PremiumCard';
@@ -31,9 +33,15 @@ export default function Perfil() {
           <RankProgress />
         </Animated.View>
         <Animated.View entering={enter(3)}>
-          <PremiumCard />
+          <Button
+            label="Ver mi progreso"
+            onPress={() => router.push('/Progress')}
+          />
         </Animated.View>
         <Animated.View entering={enter(4)}>
+          <PremiumCard />
+        </Animated.View>
+        <Animated.View entering={enter(5)}>
           <LessonStats />
         </Animated.View>
       </ScrollView>

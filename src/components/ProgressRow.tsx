@@ -1,12 +1,24 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { theme } from '../constants/theme';
 
-type Props = { name: string; progress: number; icon: ReactNode };
+type Props = {
+  name: string;
+  progress: number;
+  icon: ReactNode;
+  onPress?: () => void;
+};
 
-export default function ProgressRow({ name, progress, icon }: Props) {
+export default function ProgressRow({ name, progress, icon, onPress }: Props) {
   return (
-    <View style={styles.card}>
+    <Pressable
+      style={styles.card}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${name}, ${progress}% de aciertos`}
+      accessibilityHint="Abre el detalle de tu progreso en este curso"
+    >
       <View style={styles.icon}>{icon}</View>
 
       <View style={styles.info}>
@@ -15,7 +27,14 @@ export default function ProgressRow({ name, progress, icon }: Props) {
           <View style={[styles.fill, { width: `${progress}%` }]} />
         </View>
       </View>
-    </View>
+
+      <Ionicons
+        name="chevron-forward"
+        size={16}
+        color={theme.colors.sand}
+        accessible={false}
+      />
+    </Pressable>
   );
 }
 

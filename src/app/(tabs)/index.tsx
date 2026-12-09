@@ -10,7 +10,6 @@ import {
 } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
 import Head from 'expo-router/head';
 import ContinueCard from '../../components/ContinueCard';
 import Header from '../../components/Header';
@@ -41,7 +40,6 @@ export default function Home() {
 
   const summary = getSummary(results);
 
-  // La lección que se anuncia es la misma que abre /lesson
   const lastLessonId = results[0]?.lessonId;
   const nextLesson =
     lessons.find((lesson) => lesson.id === lastLessonId) ?? lessons[0];
@@ -120,7 +118,6 @@ export default function Home() {
           </Text>
         </Animated.View>
 
-        {/* NIVEL */}
         <Animated.View entering={enter(2)}>
           <LevelCard
             level={summary.level}
@@ -128,7 +125,6 @@ export default function Home() {
           />
         </Animated.View>
 
-        {/* CONTINUAR LECCIÓN */}
         <Animated.View entering={enter(3)}>
           <ContinueCard
             symbol={nextLesson.symbol}
@@ -141,7 +137,6 @@ export default function Home() {
           />
         </Animated.View>
 
-        {/* ESTADÍSTICAS */}
         <Animated.View
           entering={enter(4)}
           style={styles.statsRow}
@@ -157,12 +152,10 @@ export default function Home() {
           ))}
         </Animated.View>
 
-        {/* ACTIVIDAD SEMANAL */}
         <Animated.View entering={enter(5)}>
           <WeekCard activity={summary.week} />
         </Animated.View>
 
-        {/* CURSOS EN PROGRESO */}
         <View style={styles.section}>
 
           <Animated.View entering={enter(6)}>
@@ -180,6 +173,12 @@ export default function Home() {
                 <ProgressRow
                   name={course.name}
                   progress={course.progress}
+                  onPress={() =>
+                    router.push({
+                      pathname: '/Progress',
+                      params: { course: course.id },
+                    })
+                  }
                   icon={
                     <Ionicons
                       name="color-palette"
