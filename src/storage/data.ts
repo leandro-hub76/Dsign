@@ -42,7 +42,7 @@ export async function saveResults(results: LessonResult[]) {
   await AsyncStorage.setItem(RESULTS_KEY, JSON.stringify(results));
 }
 
-function formatDate(date: Date) {
+export function formatDate(date: Date) {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return date.getFullYear() + '-' + month + '-' + day;
