@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.1]
+
+### Correcciones
+
+- El nivel de Perfil ya no es fijo («Nivel 5»): ahora se calcula con el progreso real del usuario, igual que en Inicio, y ambas pantallas muestran el mismo nivel.
+- El botón «Probar 7 días gratis» de Suscripción ahora lleva a Inicio.
+- El icono de racha del encabezado ahora es el fuego, igual que en Inicio, en lugar de la gota.
+
 ## [1.5.0]
 
 ### Mejoras

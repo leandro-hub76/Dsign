@@ -1,5 +1,6 @@
 import SubscriptionHeader from '@/components/SubscriptionHeader';
 import SubscriptionPlans from '@/components/SubscriptionPlans';
+import { router } from 'expo-router';
 import Head from 'expo-router/head';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -23,7 +24,7 @@ export default function Subscription() {
         <SubscriptionHeader />
         <SubscriptionBenefits />
         <SubscriptionPlans />
-        <Button label="Probar 7 días gratis" onPress={() => {}} />
+        <Button label="Probar 7 días gratis" onPress={() => router.replace('/')} />
       </ScrollView>
     </SafeAreaView>
   );
