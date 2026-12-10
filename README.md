@@ -1,4 +1,4 @@
-# Nombre de tu app
+# Dsign
 Dsign es una aplicación de aprendizaje sobre diseño gráfico y digital, con lecciones cortas, preguntas y seguimiento del progreso. Busca formar el hábito de aprender y practicar diseño todos los días.
 
 ## Cómo correrla
