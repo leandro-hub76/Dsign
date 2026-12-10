@@ -1,10 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 import Button from './Button';
 
 type Props = { correct: number; total: number; onContinue: () => void };
 
 export default function LessonResult({ correct, total, onContinue }: Props) {
+  const styles = useStyles(createStyles);
   const percent = Math.round((correct / total) * 100);
   const isPerfect = percent === 100;
 
@@ -36,7 +38,8 @@ export default function LessonResult({ correct, total, onContinue }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', gap: theme.spacing.lg },
   trophy: {
     alignSelf: 'center',

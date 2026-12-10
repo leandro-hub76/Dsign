@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 type Benefit = {
   id: string;
@@ -21,6 +22,8 @@ const benefitRows: Benefit[][] = [
 ];
 
 export default function SubscriptionBenefits() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.grid}>
       {benefitRows.map((row, index) => (
@@ -38,7 +41,8 @@ export default function SubscriptionBenefits() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   grid: { gap: theme.spacing.md },
   row: { flexDirection: 'row', gap: theme.spacing.md },
   card: {

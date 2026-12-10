@@ -2,11 +2,14 @@ import Feather from '@expo/vector-icons/Feather';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 import LessonCard from './LessonCard';
 const soon = ['1', '2', '3'];
 
 export default function LessonStats() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.section}>
       <Text style={styles.title}>Lecciones completadas</Text>
@@ -15,7 +18,7 @@ export default function LessonStats() {
         <LessonCard
           title="Color"
           courses="2 cursos"
-          icon={<Ionicons name="color-palette" size={24} color="#FFFFFF" />}
+          icon={<Ionicons name="color-palette" size={24} color={theme.colors.textMuted} />}
           onPress={() => router.push('/lesson')}
         />
         <LessonCard
@@ -26,7 +29,7 @@ export default function LessonStats() {
         <LessonCard
           title="UI/UX"
           courses="10 cursos"
-          icon={<Feather name="figma" size={24} color="#FFFFFF" />}
+          icon={<Feather name="figma" size={24} color={theme.colors.textMuted} />}
         />
       </View>
 
@@ -39,9 +42,10 @@ export default function LessonStats() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   section: { gap: theme.spacing.sm },
   title: { fontSize: theme.text.subtitle, fontWeight: 'bold', color: theme.colors.text },
   row: { flexDirection: 'row', gap: theme.spacing.sm },
-  typeIcon: { fontSize: theme.text.subtitle, color: '#FFFFFF' },
+  typeIcon: { fontSize: theme.text.subtitle, color: theme.colors.textMuted },
 });

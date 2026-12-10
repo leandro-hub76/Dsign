@@ -9,10 +9,12 @@ import LessonStats from '../../components/LessonStats';
 import PremiumCard from '../../components/PremiumCard';
 import ProfileInfo from '../../components/ProfileInfo';
 import RankProgress from '../../components/RankProgress';
-import { theme } from '../../constants/theme';
+import { Theme } from '../../constants/theme';
+import { useStyles } from '../../context/ThemeContext';
 const enter = (index: number) => FadeInDown.delay(index * 100);
 
 export default function Perfil() {
+  const styles = useStyles(createStyles);
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <Head>
@@ -49,7 +51,8 @@ export default function Perfil() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
   content: { padding: theme.spacing.xl, gap: theme.spacing.lg },
 });

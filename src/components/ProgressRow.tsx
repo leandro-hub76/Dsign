@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 type Props = {
   name: string;
@@ -11,6 +12,8 @@ type Props = {
 };
 
 export default function ProgressRow({ name, progress, icon, onPress }: Props) {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   return (
     <Pressable
       style={styles.card}
@@ -38,14 +41,15 @@ export default function ProgressRow({ name, progress, icon, onPress }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.lg,
     padding: theme.spacing.lg,
     borderRadius: theme.radius.lg,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 4,
@@ -54,6 +58,6 @@ const styles = StyleSheet.create({
   icon: { width: 56, alignItems: 'center' },
   info: { flex: 1, gap: theme.spacing.sm },
   name: { fontSize: theme.text.body, color: theme.colors.sand },
-  track: { height: 6, borderRadius: 3, backgroundColor: theme.colors.sand },
-  fill: { height: 6, borderRadius: 3, backgroundColor: theme.colors.primarySoft },
+  track: { height: 6, borderRadius: 3, backgroundColor: theme.colors.progressTrack },
+  fill: { height: 6, borderRadius: 3, backgroundColor: theme.colors.progressFill },
 });

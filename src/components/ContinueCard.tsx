@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 import Button from './Button';
 
 type Props = {
@@ -21,6 +22,7 @@ export default function ContinueCard({
   buttonLabel = 'Continuar lección',
   onContinue,
 }: Props) {
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.card}>
       <View style={styles.top}>
@@ -41,7 +43,8 @@ export default function ContinueCard({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   card: {
     gap: theme.spacing.md,
     padding: theme.spacing.md,
@@ -57,11 +60,11 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: theme.radius.sm,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  symbol: { fontSize: theme.text.subtitle, color: '#FFFFFF' },
+  symbol: { fontSize: theme.text.subtitle, color: theme.colors.textMuted },
   info: { flex: 1, gap: 2 },
   meta: { fontSize: theme.text.caption, color: theme.colors.textSecondary },
   title: { fontSize: theme.text.subtitle, fontWeight: 'bold', color: theme.colors.text },

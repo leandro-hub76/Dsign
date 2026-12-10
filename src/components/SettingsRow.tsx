@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Switch, Text } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 export type RowProps = {
   id: string;
@@ -24,6 +25,8 @@ export default function SettingsRow({
   onPress,
   isLast,
 }: RowProps) {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   const hasSwitch = onSwitchChange !== undefined;
 
   return (
@@ -63,7 +66,7 @@ export default function SettingsRow({
             false: theme.colors.track,
             true: theme.colors.primary,
           }}
-          thumbColor="#FFFFFF"
+          thumbColor={switchValue ? theme.colors.onPrimary : theme.colors.textMuted}
         />
       )}
 
@@ -79,7 +82,8 @@ export default function SettingsRow({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   row: {
     minHeight: 48,
     flexDirection: 'row',

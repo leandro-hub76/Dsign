@@ -2,7 +2,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 export type OptionState = 'idle' | 'selected' | 'correct' | 'wrong';
 
@@ -19,6 +20,8 @@ type Props = {
 export default function OptionCard({
   letter, label, swatches, variant = 'row', state, disabled, onPress,
 }: Props) {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   const isTile = variant === 'tile';
   const scale = useSharedValue(1);
 
@@ -100,7 +103,8 @@ export default function OptionCard({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   rowWrapper: { width: '100%' },
   tileWrapper: { width: '48%' },
   base: {
@@ -134,7 +138,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   badgeSmall: { width: 26, height: 26, borderRadius: 8 },
-  letter: { fontSize: theme.text.body, fontWeight: 'bold', color: '#FFFFFF' },
+  letter: { fontSize: theme.text.body, fontWeight: 'bold', color: theme.colors.onPrimary },
   letterSmall: { fontSize: theme.text.small },
   swatches: { flexDirection: 'row', gap: 6 },
   swatch: { width: 24, height: 24, borderRadius: 8 },

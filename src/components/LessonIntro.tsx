@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 import Button from './Button';
 
 type Props = {
@@ -11,6 +12,8 @@ type Props = {
 };
 
 export default function LessonIntro({ total, lastResult, onBack, onStart }: Props) {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -57,7 +60,8 @@ export default function LessonIntro({ total, lastResult, onBack, onStart }: Prop
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   container: { flex: 1, gap: theme.spacing.lg },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   back: {

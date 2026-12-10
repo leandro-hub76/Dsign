@@ -1,10 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 import SettingsRow, { RowProps } from './SettingsRow';
 
 type Props = { title: string; rows: RowProps[] };
 
 export default function SettingsSection({ title, rows }: Props) {
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.section}>
       <Text style={styles.title}>{title}</Text>
@@ -17,7 +19,8 @@ export default function SettingsSection({ title, rows }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   section: { gap: theme.spacing.sm },
   title: { fontSize: theme.text.subtitle, fontWeight: 'bold', color: theme.colors.text },
   card: { borderRadius: theme.radius.lg, backgroundColor: theme.colors.card },

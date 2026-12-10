@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.0]
+
+### Mejoras
+
+- Se agregó el modo oscuro con una paleta verde oliva sobre fondo oscuro (fondo, tarjetas, campos, botones, respuestas correctas e incorrectas y barra de navegación). Se activa y desactiva desde Configuración → Preferencias con el switch «Modo oscuro», que reemplaza a «Sonidos»; la elección se guarda en el dispositivo y, mientras no se cambie, la app sigue el modo del celular. Los colores de ambos modos viven en `colors.ts` y los estilos se calculan con el tema activo. ([Issue #35](https://github.com/leandro-hub76/Dsign/issues/35))
+
 ## [1.4.0] 
 
 ### Mejoras

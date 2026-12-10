@@ -19,7 +19,8 @@ import ProgressRow from '../../components/ProgressRow';
 import StatBox from '../../components/StatBox';
 import WeekCard from '../../components/WeekCard';
 import { lessons } from '../../storage/lessons';
-import { theme } from '../../constants/theme';
+import { Theme } from '../../constants/theme';
+import { useStyles, useTheme } from '../../context/ThemeContext';
 import {
   hasSeenOnboarding,
   LessonResult,
@@ -41,6 +42,8 @@ type Stat = {
 };
 
 export default function Home() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
 
   const [user, setUser] = useState<User | null>(null);
   const [results, setResults] = useState<LessonResult[]>([]);
@@ -198,7 +201,7 @@ export default function Home() {
                     <Ionicons
                       name="color-palette"
                       size={32}
-                      color={theme.colors.card}
+                      color={theme.colors.textMutedSoft}
                     />
                   }
                 />
@@ -225,7 +228,8 @@ export default function Home() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
 
   screen: {
     flex: 1,

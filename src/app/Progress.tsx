@@ -5,7 +5,8 @@ import Head from 'expo-router/head';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 import { LessonResult, loadResults } from '../storage/data';
 
 const courseNames: Record<string, string> = {
@@ -15,6 +16,8 @@ const courseNames: Record<string, string> = {
 };
 
 export default function Progress() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   const { course } = useLocalSearchParams<{ course?: string }>();
   const [results, setResults] = useState<LessonResult[]>([]);
 
@@ -135,7 +138,8 @@ export default function Progress() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: theme.colors.background,
@@ -165,13 +169,13 @@ const styles = StyleSheet.create({
   summary: {
     padding: theme.spacing.lg,
     borderRadius: theme.radius.lg,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
     gap: theme.spacing.md,
   },
   summaryTitle: {
     fontSize: theme.text.caption,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: theme.colors.textMuted,
   },
   metrics: {
     flexDirection: 'row',
@@ -184,11 +188,11 @@ const styles = StyleSheet.create({
   metricValue: {
     fontSize: theme.text.title,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: theme.colors.textMuted,
   },
   metricLabel: {
     fontSize: theme.text.caption,
-    color: '#FFFFFF',
+    color: theme.colors.textMuted,
   },
   sectionTitle: {
     fontSize: theme.text.subtitle,
@@ -256,7 +260,7 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.md,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: theme.colors.onPrimary,
     fontWeight: 'bold',
   },
 });

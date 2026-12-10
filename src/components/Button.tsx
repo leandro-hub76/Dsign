@@ -1,6 +1,7 @@
 
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 
 type Props = {
   label: string;
@@ -8,6 +9,7 @@ type Props = {
 };
 
 export default function Button({ label, onPress }: Props) {
+  const styles = useStyles(createStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -22,7 +24,8 @@ export default function Button({ label, onPress }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   button: {
     minHeight: 50,
     backgroundColor: theme.colors.primary,
@@ -33,7 +36,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.md,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: theme.colors.text,
+    shadowColor: theme.colors.shadow,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.2,
     shadowRadius: 4,
@@ -47,7 +50,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: theme.text.body,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: theme.colors.onPrimary,
     letterSpacing: 0.2,
   },
 });

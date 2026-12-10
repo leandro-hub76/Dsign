@@ -1,10 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 type Props = { current: number; total: number; hearts: number; onClose: () => void };
 
 export default function QuizHeader({ current, total, hearts, onClose }: Props) {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   const segments = Array.from({ length: total }, (_, index) => index);
   const lives = Array.from({ length: hearts }, (_, index) => index);
 
@@ -35,14 +38,15 @@ export default function QuizHeader({ current, total, hearts, onClose }: Props) {
         accessibilityLabel={`Vidas: ${hearts}`}
       >
         {lives.map((index) => (
-          <Ionicons key={index} name="heart" size={12} color="#FFFFFF" />
+          <Ionicons key={index} name="heart" size={12} color={theme.colors.textMuted} />
         ))}
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
   close: {
     width: 48,
@@ -62,6 +66,6 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: theme.spacing.xs,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
   },
 });

@@ -4,7 +4,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import Head from 'expo-router/head';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 type Content = {
   title: string;
@@ -69,6 +70,8 @@ const sections: Record<string, Content> = {
 };
 
 export default function SettingsDetail() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   const { section } = useLocalSearchParams<{ section?: string }>();
   const content = sections[section ?? ''] ?? sections.about;
   const isSoon = content.status === 'soon';
@@ -120,7 +123,8 @@ export default function SettingsDetail() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: theme.colors.background,

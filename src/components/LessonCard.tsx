@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 
 type Props = {
   title: string;
@@ -10,6 +11,7 @@ type Props = {
 };
 
 export default function LessonCard({ title, courses, icon, onPress }: Props) {
+  const styles = useStyles(createStyles);
   return (
     <Pressable
       style={styles.card}
@@ -25,7 +27,8 @@ export default function LessonCard({ title, courses, icon, onPress }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   card: {
     flex: 1,
     minHeight: 104,
@@ -33,12 +36,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: theme.radius.lg,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 4,
     elevation: 1,
   },
-  title: { fontSize: theme.text.subtitle, fontWeight: 'bold', color: '#FFFFFF' },
-  courses: { fontSize: theme.text.caption, color: theme.colors.card },
+  title: { fontSize: theme.text.subtitle, fontWeight: 'bold', color: theme.colors.textMuted },
+  courses: { fontSize: theme.text.caption, color: theme.colors.textMutedSoft },
 });

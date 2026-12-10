@@ -1,5 +1,6 @@
 import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 type Props = {
   label: string;
@@ -20,6 +21,8 @@ export default function AuthField({
   keyboardType,
   error,
 }: Props) {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -29,7 +32,7 @@ export default function AuthField({
         onChangeText={onChangeText}
         accessibilityLabel={label}
         placeholder={placeholder}
-        placeholderTextColor={theme.colors.card}
+        placeholderTextColor={theme.colors.textMutedSoft}
         secureTextEntry={secure}
         keyboardType={keyboardType}
         autoCapitalize="none"
@@ -40,7 +43,8 @@ export default function AuthField({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   field: { gap: theme.spacing.xs },
   label: {
     marginLeft: theme.spacing.xs,
@@ -54,7 +58,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.full,
     fontSize: theme.text.subtitle,
     color: theme.colors.text,
-    backgroundColor: theme.colors.sage,
+    backgroundColor: theme.colors.field,
   },
   inputError: { borderWidth: 2, borderColor: theme.colors.error },
   error: { marginLeft: theme.spacing.xs, fontSize: theme.text.small, color: theme.colors.error },

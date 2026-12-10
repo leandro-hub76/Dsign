@@ -1,9 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 export default function SubscriptionHeader() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
     return (
         <View style={styles.header}>
             <Pressable
@@ -23,7 +26,8 @@ export default function SubscriptionHeader() {
     );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
     header: { gap: theme.spacing.md },
     backButton: {
         alignSelf: 'flex-start',

@@ -14,7 +14,8 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AuthField from '../components/AuthField';
 import AuthTabs, { AuthMode } from '../components/AuthTabs';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 import { loadUsers, saveSession, saveUsers, User } from '../storage/data';
 type Errors = {
   username?: string;
@@ -25,6 +26,7 @@ type Errors = {
 };
 
 export default function Login() {
+  const styles = useStyles(createStyles);
   const [mode, setMode] = useState<AuthMode>('login');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -216,7 +218,8 @@ export default function Login() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
   content: { padding: theme.spacing.xl, gap: theme.spacing.xl },
   brand: { alignItems: 'center', gap: theme.spacing.sm },
@@ -242,7 +245,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.full,
     backgroundColor: theme.colors.primary,
   },
-  submitText: { fontSize: theme.text.subtitle, color: '#FFFFFF' },
+  submitText: { fontSize: theme.text.subtitle, color: theme.colors.onPrimary },
   social: { gap: theme.spacing.md },
   divider: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
   line: { flex: 1, height: 1, backgroundColor: theme.colors.sand },
@@ -255,7 +258,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: theme.spacing.md,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
   },
   socialText: { fontSize: theme.text.body, fontWeight: 'bold', color: theme.colors.sand },
 });

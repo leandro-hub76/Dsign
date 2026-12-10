@@ -6,7 +6,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../components/Button';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 import { markOnboardingSeen } from '../storage/data';
 
 type Slide = {
@@ -38,6 +39,8 @@ const slides: Slide[] = [
 ];
 
 export default function Onboarding() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   const [step, setStep] = useState(0);
 
   const slide = slides[step];
@@ -87,7 +90,7 @@ export default function Onboarding() {
             <Ionicons
               name={slide.icon}
               size={64}
-              color={theme.colors.card}
+              color={theme.colors.textMutedSoft}
               accessible={false}
             />
           </View>
@@ -117,7 +120,8 @@ export default function Onboarding() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
   content: {
     flexGrow: 1,
@@ -147,7 +151,7 @@ const styles = StyleSheet.create({
     width: 140,
     height: 140,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
     justifyContent: 'center',
     alignItems: 'center',
   },

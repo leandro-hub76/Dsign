@@ -1,10 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 type Props = { value: string; onChange: (text: string) => void };
 
 export default function SearchBar({ value, onChange }: Props) {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.bar}>
       <Ionicons name="search" size={16} color={theme.colors.text} />
@@ -21,7 +24,8 @@ export default function SearchBar({ value, onChange }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   bar: {
     flexDirection: 'row',
     alignItems: 'center',

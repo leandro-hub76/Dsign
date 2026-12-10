@@ -19,13 +19,14 @@ import FeaturedCourse from '../../components/FeaturedCourse';
 import Header from '../../components/Header';
 import LessonCard from '../../components/LessonCard';
 import SearchBar from '../../components/SearchBar';
-import { theme } from '../../constants/theme';
+import { Theme } from '../../constants/theme';
+import { useStyles, useTheme } from '../../context/ThemeContext';
 // ANIMACIÓN FADE IN
 const enter = (index: number) =>
   FadeInDown.delay(index * 100).duration(450);
 
 // CATEGORÍAS
-const categoryRows = [
+const getCategoryRows = (theme: Theme) => [
   [
     {
       id: 'color',
@@ -35,7 +36,7 @@ const categoryRows = [
         <Ionicons
           name="color-palette"
           size={24}
-          color="#FFFFFF"
+          color={theme.colors.textMuted}
         />
       ),
     },
@@ -44,7 +45,7 @@ const categoryRows = [
       title: 'Tipo',
       courses: '9 cursos',
       icon: (
-        <Text style={{ fontSize: 20, color: '#FFFFFF' }}>
+        <Text style={{ fontSize: theme.text.title, color: theme.colors.textMuted }}>
           Aa
         </Text>
       ),
@@ -57,7 +58,7 @@ const categoryRows = [
         <MaterialCommunityIcons
           name="view-dashboard"
           size={24}
-          color="#FFFFFF"
+          color={theme.colors.textMuted}
         />
       ),
     },
@@ -71,7 +72,7 @@ const categoryRows = [
         <Ionicons
           name="document-text-outline"
           size={24}
-          color="#FFFFFF"
+          color={theme.colors.textMuted}
         />
       ),
     },
@@ -83,7 +84,7 @@ const categoryRows = [
         <Feather
           name="figma"
           size={24}
-          color="#FFFFFF"
+          color={theme.colors.textMuted}
         />
       ),
     },
@@ -95,7 +96,7 @@ const categoryRows = [
         <Ionicons
           name="image-outline"
           size={24}
-          color="#FFFFFF"
+          color={theme.colors.textMuted}
         />
       ),
     },
@@ -113,7 +114,7 @@ type Course = {
 };
 
 // CURSOS
-const courses: Course[] = [
+const getCourses = (theme: Theme): Course[] => [
   {
     id: 'color-theory',
     title: 'Teoría del color',
@@ -130,7 +131,7 @@ const courses: Course[] = [
       <Feather
         name="figma"
         size={24}
-        color="#FFFFFF"
+        color={theme.colors.textMuted}
       />
     ),
   },
@@ -143,7 +144,7 @@ const courses: Course[] = [
       <Ionicons
         name="document-text-outline"
         size={24}
-        color="#FFFFFF"
+        color={theme.colors.textMuted}
       />
     ),
   },
@@ -153,7 +154,7 @@ const courses: Course[] = [
     lessons: 12,
     level: 'Básico',
     icon: (
-      <Text style={{ fontSize: 20, color: '#FFFFFF' }}>
+      <Text style={{ fontSize: theme.text.title, color: theme.colors.textMuted }}>
         Aa
       </Text>
     ),
@@ -162,8 +163,12 @@ const courses: Course[] = [
 
 // PANTALLA EXPLORAR
 export default function Explore() {
+  const styles = useStyles(createStyles);
 
   const [query, setQuery] = useState('');
+  const theme = useTheme();
+  const categoryRows = getCategoryRows(theme);
+  const courses = getCourses(theme);
 
   // COMPROBAR SI EL USUARIO ESTÁ BUSCANDO
   const isSearching = query.trim() !== '';
@@ -302,7 +307,8 @@ export default function Explore() {
 }
 
 // ESTILOS
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
 
   screen: {
     flex: 1,

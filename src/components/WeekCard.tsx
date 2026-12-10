@@ -1,6 +1,7 @@
 
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 
 const letters = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 
@@ -9,6 +10,7 @@ type Props = {
 };
 
 export default function WeekCard({ activity }: Props) {
+  const styles = useStyles(createStyles);
   const practicedDays = activity.filter(Boolean).length;
 
   return (
@@ -57,13 +59,14 @@ export default function WeekCard({ activity }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   card: {
     gap: theme.spacing.md,
     padding: theme.spacing.lg,
     borderRadius: theme.radius.lg,
     backgroundColor: theme.colors.card,
-    shadowColor: theme.colors.text,
+    shadowColor: theme.colors.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 4,
@@ -119,7 +122,7 @@ const styles = StyleSheet.create({
   },
 
   chipTextActive: {
-    color: '#FFFFFF',
+    color: theme.colors.onPrimary,
   },
 
   dot: {

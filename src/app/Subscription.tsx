@@ -5,8 +5,10 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../components/Button';
 import SubscriptionBenefits from '../components/SubscriptionBenefits';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 export default function Subscription() {
+  const styles = useStyles(createStyles);
   return (
     <SafeAreaView style={styles.screen}>
       <Head>
@@ -27,7 +29,8 @@ export default function Subscription() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
   content: { padding: theme.spacing.xl, gap: theme.spacing.lg },
 });

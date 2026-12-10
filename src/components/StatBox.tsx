@@ -1,7 +1,8 @@
 
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 type Props = {
   icon: keyof typeof Ionicons.glyphMap;
@@ -11,6 +12,8 @@ type Props = {
 };
 
 export default function StatBox({ icon, value, unit, label }: Props) {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.box}>
       <View style={styles.top}>
@@ -24,7 +27,8 @@ export default function StatBox({ icon, value, unit, label }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   box: {
     flex: 1,
     minHeight: 82,
