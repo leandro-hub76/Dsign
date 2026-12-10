@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 import Button from './Button';
 
 type Props = {
@@ -10,6 +11,7 @@ type Props = {
 };
 
 export default function FeaturedCourse({ title, lessons, level, onStart }: Props) {
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.card}>
       <View style={styles.badge}>
@@ -28,7 +30,8 @@ export default function FeaturedCourse({ title, lessons, level, onStart }: Props
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   card: {
     gap: theme.spacing.sm,
     padding: theme.spacing.sm,

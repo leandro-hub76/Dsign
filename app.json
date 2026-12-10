@@ -2,7 +2,7 @@
   "expo": {
     "name": "Dsign",
     "slug": "Dsign",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "dsign",
@@ -16,7 +16,7 @@
       "backgroundColor": "#1E6F5C", 
       "foregroundImage": "./assets/images/adaptive-icon.png" },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 9
+      "versionCode": 10
     },
     "web": {
       "output": "static",

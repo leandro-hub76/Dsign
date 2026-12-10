@@ -8,7 +8,8 @@ import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from '
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AccountCard from '../components/AccountCard';
 import SettingsSection from '../components/SettingsSection';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme, useThemeMode } from '../context/ThemeContext';
 import {
   askNotificationPermission,
   cancelReminder,
@@ -24,20 +25,20 @@ const PREFERENCES_KEY = 'dsign-settings-preferences';
 type Preferences = {
   streakAlerts: boolean;
   newCourses: boolean;
-  sounds: boolean;
 };
 
 const defaultPreferences: Preferences = {
   streakAlerts: true,
   newCourses: true,
-  sounds: true,
 };
 
 export default function Settings() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
+  const { isDark, setMode } = useThemeMode();
   const [dailyReminder, setDailyReminder] = useState(false);
   const [streakAlerts, setStreakAlerts] = useState(true);
   const [newCourses, setNewCourses] = useState(true);
-  const [sounds, setSounds] = useState(true);
 
   useFocusEffect(
     useCallback(() => {
@@ -58,7 +59,6 @@ export default function Settings() {
             setDailyReminder(reminder !== null);
             setStreakAlerts(preferences.streakAlerts);
             setNewCourses(preferences.newCourses);
-            setSounds(preferences.sounds);
           }
         } catch {
           Alert.alert('Error', 'No se pudieron cargar los ajustes.');
@@ -215,14 +215,11 @@ export default function Settings() {
               onPress: () => router.push('/SettingsDetail?section=language'),
             },
             {
-              id: 'sounds',
-              icon: 'volume-medium-outline',
-              label: 'Sonidos',
-              switchValue: sounds,
-              onSwitchChange: async (value) => {
-                setSounds(value);
-                await savePreferences({ sounds: value });
-              },
+              id: 'darkMode',
+              icon: 'moon-outline',
+              label: 'Modo oscuro',
+              switchValue: isDark,
+              onSwitchChange: (value) => setMode(value ? 'dark' : 'light'),
             },
           ]}
         />
@@ -269,7 +266,8 @@ export default function Settings() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: theme.colors.background,
@@ -307,6 +305,6 @@ const styles = StyleSheet.create({
   logoutText: {
     fontSize: theme.text.body,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: theme.colors.textMuted,
   },
 });

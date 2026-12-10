@@ -3,12 +3,15 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 import { calculateStreak, loadResults } from '../storage/data';
 
 const hearts = [1, 2, 3, 4, 5];
 
 export default function Header() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   const [streak, setStreak] = useState(0);
 
   useFocusEffect(
@@ -36,7 +39,7 @@ export default function Header() {
           accessible
           accessibilityLabel={`Racha de ${streak} ${streak === 1 ? 'día' : 'días'}`}
         >
-          <Ionicons name="water" size={20} color="#FFFFFF" />
+          <Ionicons name="water" size={20} color={theme.colors.textMuted} />
           <Text style={styles.pillNumber}>{streak}</Text>
         </View>
 
@@ -50,7 +53,7 @@ export default function Header() {
               key={heart}
               name="heart"
               size={16}
-              color="#FFFFFF"
+              color={theme.colors.textMuted}
             />
           ))}
         </View>
@@ -59,7 +62,8 @@ export default function Header() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -82,11 +86,11 @@ const styles = StyleSheet.create({
     minHeight: 36,
     paddingHorizontal: theme.spacing.sm,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
   },
   pillNumber: {
     fontSize: theme.text.title,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: theme.colors.textMuted,
   },
 });

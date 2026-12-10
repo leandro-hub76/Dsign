@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 const ranks = [
   { id: '1', label: 'COLOR', unlocked: true },
@@ -12,6 +13,8 @@ const ranks = [
 ];
 
 export default function RankProgress() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.card}>
       <Text style={styles.title}>PROGRESION DE RANGO</Text>
@@ -37,7 +40,8 @@ export default function RankProgress() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   card: {
     gap: theme.spacing.md,
     padding: theme.spacing.lg,

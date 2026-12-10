@@ -10,7 +10,8 @@ import LessonResult from '../components/LessonResult';
 import OptionCard, { OptionState } from '../components/OptionCard';
 import QuizHeader from '../components/QuizHeader';
 import { lessons } from '../storage/lessons';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 import { LessonResult as SavedResult, loadResults, saveResults, today } from '../storage/data';
 type Option = { id: string; label?: string; swatches?: string[] };
 type Question = {
@@ -65,6 +66,7 @@ const questions: Question[] = [
 type Stage = 'intro' | 'quiz' | 'result';
 
 export default function Lesson() {
+  const styles = useStyles(createStyles);
   const [stage, setStage] = useState<Stage>('intro');
   const [current, setCurrent] = useState(0);
   const [hearts, setHearts] = useState(5);
@@ -186,7 +188,8 @@ export default function Lesson() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.colors.background },
   content: { flex: 1, padding: theme.spacing.xl, gap: theme.spacing.lg },
   question: {

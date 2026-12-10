@@ -2,10 +2,13 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 import { loadSession, User } from '../storage/data';
 
 export default function AccountCard() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   const [user, setUser] = useState<User | null>(null);
 
   useFocusEffect(
@@ -25,7 +28,7 @@ export default function AccountCard() {
         <Ionicons
           name="person"
           size={28}
-          color="#FFFFFF"
+          color={theme.colors.textMuted}
           accessible={false} />
       </View>
 
@@ -52,7 +55,8 @@ export default function AccountCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -69,7 +73,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: theme.radius.sm,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
     justifyContent: 'center',
     alignItems: 'center',
   },

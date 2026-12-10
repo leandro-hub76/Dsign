@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 
 type Props = {
   title: string;
@@ -12,6 +13,8 @@ type Props = {
 };
 
 export default function CourseRow({ title, lessons, level, icon, onPress }: Props) {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   return (
     <Pressable
       style={styles.row}
@@ -34,7 +37,8 @@ export default function CourseRow({ title, lessons, level, icon, onPress }: Prop
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -47,7 +51,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: theme.radius.sm,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
     justifyContent: 'center',
     alignItems: 'center',
   },

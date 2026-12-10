@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 
 export type AuthMode = 'login' | 'register';
 
@@ -11,6 +12,7 @@ const tabs: { id: AuthMode; label: string }[] = [
 ];
 
 export default function AuthTabs({ mode, onChange }: Props) {
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.bar}>
       {tabs.map((tab) => (
@@ -22,18 +24,19 @@ export default function AuthTabs({ mode, onChange }: Props) {
           accessibilityLabel={tab.label}
           accessibilityState={{ selected: tab.id === mode }}
         >
-          <Text style={styles.label}>{tab.label}</Text>
+          <Text style={[styles.label, tab.id === mode && styles.labelActive]}>{tab.label}</Text>
         </Pressable>
       ))}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   bar: {
     flexDirection: 'row',
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
   },
   tab: {
     flex: 1,
@@ -43,6 +46,7 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.md,
     borderRadius: theme.radius.full,
   },
-  tabActive: { backgroundColor: theme.colors.primarySoft },
-  label: { fontSize: theme.text.body, color: '#FFFFFF' },
+  tabActive: { backgroundColor: theme.colors.segmentActive },
+  label: { fontSize: theme.text.body, color: theme.colors.textMuted },
+  labelActive: { color: theme.colors.onPrimary },
 });

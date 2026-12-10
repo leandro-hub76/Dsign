@@ -2,10 +2,13 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles, useTheme } from '../context/ThemeContext';
 import { loadSession, User } from '../storage/data';
 
 export default function ProfileInfo() {
+  const theme = useTheme();
+  const styles = useStyles(createStyles);
   const [user, setUser] = useState<User | null>(null);
 
   useFocusEffect(
@@ -21,7 +24,7 @@ export default function ProfileInfo() {
   return (
     <View style={styles.info}>
       <View style={styles.avatar}>
-        <Ionicons name="person" size={32} color="#FFFFFF" />
+        <Ionicons name="person" size={32} color={theme.colors.textMuted} />
       </View>
 
       <View style={styles.tags}>
@@ -39,13 +42,14 @@ export default function ProfileInfo() {
         accessibilityRole="button"
         accessibilityLabel="Abrir configuración"
       >
-        <Ionicons name="settings-outline" size={20} color="#FFFFFF" />
+        <Ionicons name="settings-outline" size={20} color={theme.colors.textMuted} />
       </Pressable>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   info: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.lg },
   avatar: {
     width: 64,
@@ -62,12 +66,12 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.full,
     backgroundColor: theme.colors.pill,
   },
-  tagText: { fontSize: theme.text.caption, color: '#FFFFFF' },
+  tagText: { fontSize: theme.text.caption, color: theme.colors.textMuted },
   settings: {
     width: 48,
     height: 48,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: theme.colors.courseCard,
     justifyContent: 'center',
     alignItems: 'center',
   },

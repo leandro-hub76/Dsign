@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 
 const plans = [
   { id: 'monthly', name: 'Mensual', price: '$4.99' },
@@ -8,6 +9,7 @@ const plans = [
 ];
 
 export default function SubscriptionPlans() {
+  const styles = useStyles(createStyles);
   const [selected, setSelected] = useState('monthly');
 
   return (
@@ -39,7 +41,8 @@ export default function SubscriptionPlans() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   section: { gap: theme.spacing.md },
   sectionTitle: { fontSize: theme.text.heading, fontWeight: 'bold', color: theme.colors.text },
   row: { flexDirection: 'row', gap: theme.spacing.md },
@@ -55,5 +58,5 @@ const styles = StyleSheet.create({
   planName: { fontSize: theme.text.caption, fontWeight: 'bold', color: theme.colors.text },
   planPrice: { fontSize: theme.text.display, fontWeight: 'bold', color: theme.colors.text },
   planPeriod: { fontSize: theme.text.caption, fontWeight: 'bold', color: theme.colors.text },
-  textSelected: { color: '#FFFFFF' },
+  textSelected: { color: theme.colors.onPrimary },
 });

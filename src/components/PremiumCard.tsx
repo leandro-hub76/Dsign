@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
-import { theme } from '../constants/theme';
+import { Theme } from '../constants/theme';
+import { useStyles } from '../context/ThemeContext';
 import Button from './Button';
 
 const benefitRows = [
@@ -15,6 +16,7 @@ const benefitRows = [
 ];
 
 export default function PremiumCard() {
+  const styles = useStyles(createStyles);
   return (
     <View style={styles.section}>
       <Text style={styles.title}>Suscripción premium</Text>
@@ -40,7 +42,8 @@ export default function PremiumCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
   section: { gap: theme.spacing.sm },
   title: { fontSize: theme.text.subtitle, fontWeight: 'bold', color: theme.colors.text },
   card: {
