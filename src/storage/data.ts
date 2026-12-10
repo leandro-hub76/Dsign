@@ -107,3 +107,14 @@ export async function saveSession(userId: string) {
 export async function clearSession() {
   await AsyncStorage.removeItem(SESSION_KEY);
 }
+
+const ONBOARDING_KEY = 'onboarding-seen';
+
+export async function hasSeenOnboarding(): Promise<boolean> {
+  const saved = await AsyncStorage.getItem(ONBOARDING_KEY);
+  return saved === 'true';
+}
+
+export async function markOnboardingSeen() {
+  await AsyncStorage.setItem(ONBOARDING_KEY, 'true');
+}
