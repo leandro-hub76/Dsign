@@ -284,8 +284,8 @@ const styles = StyleSheet.create({
     gap: theme.spacing.sm,
   },
   back: {
-    width: 36,
-    height: 36,
+    width: 48,
+    height: 48,
     borderRadius: theme.radius.sm,
     backgroundColor: theme.colors.card,
     justifyContent: 'center',
@@ -297,6 +297,8 @@ const styles = StyleSheet.create({
     color: theme.colors.text,
   },
   logout: {
+    minHeight: 48,
+    justifyContent: 'center',
     paddingVertical: theme.spacing.md,
     borderRadius: theme.radius.md,
     alignItems: 'center',

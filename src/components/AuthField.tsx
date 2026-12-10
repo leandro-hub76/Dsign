@@ -27,6 +27,7 @@ export default function AuthField({
         style={[styles.input, error && styles.inputError]}
         value={value}
         onChangeText={onChangeText}
+        accessibilityLabel={label}
         placeholder={placeholder}
         placeholderTextColor={theme.colors.card}
         secureTextEntry={secure}
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
     color: theme.colors.primary,
   },
   input: {
-    height: 52,
+    minHeight: 52,
     paddingHorizontal: theme.spacing.lg,
     borderRadius: theme.radius.full,
     fontSize: theme.text.subtitle,

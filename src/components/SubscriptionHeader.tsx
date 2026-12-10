@@ -6,8 +6,13 @@ import { theme } from '../constants/theme';
 export default function SubscriptionHeader() {
     return (
         <View style={styles.header}>
-            <Pressable style={styles.backButton} onPress={() => router.back()}>
-                <Ionicons name="chevron-back" size={theme.text.title} color={theme.colors.text} />
+            <Pressable
+                style={styles.backButton}
+                onPress={() => router.back()}
+                accessibilityRole="button"
+                accessibilityLabel="Volver"
+            >
+                <Ionicons name="chevron-back" size={theme.text.title} color={theme.colors.text} accessible={false} />
             </Pressable>
             <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
             <View style={styles.texts}>
@@ -22,6 +27,10 @@ const styles = StyleSheet.create({
     header: { gap: theme.spacing.md },
     backButton: {
         alignSelf: 'flex-start',
+        minWidth: 48,
+        minHeight: 48,
+        justifyContent: 'center',
+        alignItems: 'center',
         padding: theme.spacing.sm,
         borderRadius: theme.radius.sm,
         backgroundColor: theme.colors.card,

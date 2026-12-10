@@ -24,6 +24,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
+          tabBarAccessibilityLabel: 'Inicio',
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.iconContainer, focused && styles.selectedIcon]}>
               <Ionicons name="home-outline" size={23} color={color} />
@@ -35,6 +36,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="explore"
         options={{
+          tabBarAccessibilityLabel: 'Explorar',
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.iconContainer, focused && styles.selectedIcon]}>
               <Ionicons name="compass-outline" size={23} color={color} />
@@ -46,6 +48,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="perfil"
         options={{
+          tabBarAccessibilityLabel: 'Perfil',
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.iconContainer, focused && styles.selectedIcon]}>
               <Feather name="user" size={23} color={color} />
@@ -85,7 +88,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 8,
-    marginVertical: 5,
+    marginVertical: 4,
+    minHeight: 48,
     borderRadius: 15,
   },
 

@@ -11,7 +11,13 @@ type Props = {
 
 export default function LessonCard({ title, courses, icon, onPress }: Props) {
   return (
-    <Pressable style={styles.card} onPress={onPress}>
+    <Pressable
+      style={styles.card}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={courses ? `${title}, ${courses}` : title}
+      accessibilityState={{ disabled: onPress === undefined }}
+    >
       {icon}
       <Text style={styles.title}>{title}</Text>
       {courses && <Text style={styles.courses}>{courses}</Text>}
@@ -22,7 +28,7 @@ export default function LessonCard({ title, courses, icon, onPress }: Props) {
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    height: 104,
+    minHeight: 104,
     gap: theme.spacing.xs,
     justifyContent: 'center',
     alignItems: 'center',

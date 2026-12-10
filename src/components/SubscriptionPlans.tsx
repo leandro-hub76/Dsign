@@ -19,6 +19,9 @@ export default function SubscriptionPlans() {
             key={plan.id}
             style={[styles.plan, plan.id === selected && styles.planSelected]}
             onPress={() => setSelected(plan.id)}
+            accessibilityRole="radio"
+            accessibilityLabel={`Plan ${plan.name}, ${plan.price} por mes`}
+            accessibilityState={{ selected: plan.id === selected }}
           >
             <Text style={[styles.planName, plan.id === selected && styles.textSelected]}>
               {plan.name}

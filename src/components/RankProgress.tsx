@@ -18,7 +18,12 @@ export default function RankProgress() {
 
       <View style={styles.row}>
         {ranks.map((rank) => (
-          <View key={rank.id} style={styles.rank}>
+          <View
+            key={rank.id}
+            style={styles.rank}
+            accessible
+            accessibilityLabel={`${rank.label}, ${rank.unlocked ? 'desbloqueado' : 'bloqueado'}`}
+          >
             <Ionicons
               name="shield"
               size={32}
@@ -44,7 +49,12 @@ const styles = StyleSheet.create({
     elevation: 1,
   },
   title: { fontSize: theme.text.caption, fontWeight: 'bold', color: theme.colors.text },
-  row: { flexDirection: 'row', justifyContent: 'space-between' },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: theme.spacing.sm,
+  },
   rank: { alignItems: 'center', gap: theme.spacing.xs },
-  label: { fontSize: 10, fontWeight: 'bold', color: theme.colors.text },
+  label: { fontSize: theme.text.caption, fontWeight: 'bold', color: theme.colors.text },
 });

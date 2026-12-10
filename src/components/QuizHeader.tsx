@@ -10,17 +10,30 @@ export default function QuizHeader({ current, total, hearts, onClose }: Props) {
 
   return (
     <View style={styles.header}>
-      <Pressable style={styles.close} onPress={onClose}>
-        <Ionicons name="close" size={18} color={theme.colors.text} />
+      <Pressable
+        style={styles.close}
+        onPress={onClose}
+        accessibilityRole="button"
+        accessibilityLabel="Cerrar lección"
+      >
+        <Ionicons name="close" size={18} color={theme.colors.text} accessible={false} />
       </Pressable>
 
-      <View style={styles.progress}>
+      <View
+        style={styles.progress}
+        accessible
+        accessibilityLabel={`Pregunta ${current + 1} de ${total}`}
+      >
         {segments.map((index) => (
           <View key={index} style={[styles.segment, index <= current && styles.segmentDone]} />
         ))}
       </View>
 
-      <View style={styles.hearts}>
+      <View
+        style={styles.hearts}
+        accessible
+        accessibilityLabel={`Vidas: ${hearts}`}
+      >
         {lives.map((index) => (
           <Ionicons key={index} name="heart" size={12} color="#FFFFFF" />
         ))}
@@ -32,8 +45,8 @@ export default function QuizHeader({ current, total, hearts, onClose }: Props) {
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },
   close: {
-    width: 36,
-    height: 36,
+    width: 48,
+    height: 48,
     borderRadius: theme.radius.sm,
     backgroundColor: theme.colors.card,
     justifyContent: 'center',

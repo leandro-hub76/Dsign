@@ -14,8 +14,13 @@ export default function LessonIntro({ total, lastResult, onBack, onStart }: Prop
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Pressable style={styles.back} onPress={onBack}>
-          <Ionicons name="chevron-back" size={18} color={theme.colors.text} />
+        <Pressable
+          style={styles.back}
+          onPress={onBack}
+          accessibilityRole="button"
+          accessibilityLabel="Volver"
+        >
+          <Ionicons name="chevron-back" size={18} color={theme.colors.text} accessible={false} />
         </Pressable>
         <Text style={styles.title}>Color</Text>
         <View style={styles.back} />
@@ -56,8 +61,8 @@ const styles = StyleSheet.create({
   container: { flex: 1, gap: theme.spacing.lg },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   back: {
-    width: 36,
-    height: 36,
+    width: 48,
+    height: 48,
     borderRadius: theme.radius.sm,
     backgroundColor: theme.colors.card,
     justifyContent: 'center',

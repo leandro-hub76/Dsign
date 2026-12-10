@@ -13,7 +13,13 @@ type Props = {
 
 export default function CourseRow({ title, lessons, level, icon, onPress }: Props) {
   return (
-    <Pressable style={styles.row} onPress={onPress}>
+    <Pressable
+      style={styles.row}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}, ${lessons} lecciones, nivel ${level}`}
+      accessibilityState={{ disabled: onPress === undefined }}
+    >
       <View style={styles.iconBox}>{icon}</View>
 
       <View style={styles.info}>

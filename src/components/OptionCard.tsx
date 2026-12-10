@@ -36,7 +36,10 @@ export default function OptionCard({
 
   const badge = (
     <View style={[styles.badge, isTile && styles.badgeSmall]}>
-      <Text style={[styles.letter, isTile && styles.letterSmall]}>{letter}</Text>
+      <Text
+        maxFontSizeMultiplier={1.3}
+        style={[styles.letter, isTile && styles.letterSmall]}
+      >{letter}</Text>
     </View>
   );
 
@@ -50,6 +53,12 @@ export default function OptionCard({
       ))}
     </View>
   );
+
+  const description = [label, swatches ? `paleta de ${swatches.length} colores` : null]
+    .filter(Boolean)
+    .join(', ');
+  const feedback =
+    state === 'correct' ? ', respuesta correcta' : state === 'wrong' ? ', respuesta incorrecta' : '';
 
   const icon =
     state === 'correct' ? (
@@ -66,6 +75,9 @@ export default function OptionCard({
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         disabled={disabled}
+        accessibilityRole="button"
+        accessibilityLabel={`Opción ${letter}: ${description}${feedback}`}
+        accessibilityState={{ selected: state === 'selected', disabled }}
       >
         {isTile ? (
           <>

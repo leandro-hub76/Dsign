@@ -33,7 +33,12 @@ export default function ProfileInfo() {
         </View>
       </View>
 
-      <Pressable style={styles.settings} onPress={() => router.push('/Settings')}>
+      <Pressable
+        style={styles.settings}
+        onPress={() => router.push('/Settings')}
+        accessibilityRole="button"
+        accessibilityLabel="Abrir configuración"
+      >
         <Ionicons name="settings-outline" size={20} color="#FFFFFF" />
       </Pressable>
     </View>
@@ -57,10 +62,10 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.full,
     backgroundColor: theme.colors.pill,
   },
-  tagText: { fontSize: 10, color: '#FFFFFF' },
+  tagText: { fontSize: theme.text.caption, color: '#FFFFFF' },
   settings: {
-    width: 40,
-    height: 40,
+    width: 48,
+    height: 48,
     borderRadius: theme.radius.full,
     backgroundColor: theme.colors.primary,
     justifyContent: 'center',
