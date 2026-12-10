@@ -136,8 +136,8 @@ const styles = StyleSheet.create({
     gap: theme.spacing.sm,
   },
   back: {
-    width: 36,
-    height: 36,
+    width: 48,
+    height: 48,
     borderRadius: theme.radius.sm,
     backgroundColor: theme.colors.card,
     alignItems: 'center',

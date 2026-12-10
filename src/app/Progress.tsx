@@ -51,8 +51,13 @@ export default function Progress() {
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <Pressable style={styles.back} onPress={() => router.back()}>
-            <Ionicons name="chevron-back" size={18} color={theme.colors.text} />
+          <Pressable
+            style={styles.back}
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel="Volver"
+          >
+            <Ionicons name="chevron-back" size={18} color={theme.colors.text} accessible={false} />
           </Pressable>
           <Text style={styles.title}>{title}</Text>
         </View>
@@ -118,6 +123,8 @@ export default function Progress() {
             <Pressable
               style={styles.button}
               onPress={() => router.push('/(tabs)/explore')}
+              accessibilityRole="button"
+              accessibilityLabel="Explorar cursos"
             >
               <Text style={styles.buttonText}>Explorar cursos</Text>
             </Pressable>
@@ -143,8 +150,8 @@ const styles = StyleSheet.create({
     gap: theme.spacing.sm,
   },
   back: {
-    width: 36,
-    height: 36,
+    width: 48,
+    height: 48,
     borderRadius: theme.radius.sm,
     backgroundColor: theme.colors.card,
     alignItems: 'center',
@@ -240,6 +247,8 @@ const styles = StyleSheet.create({
     color: theme.colors.textSecondary,
   },
   button: {
+    minHeight: 48,
+    justifyContent: 'center',
     marginTop: theme.spacing.sm,
     backgroundColor: theme.colors.primary,
     borderRadius: theme.radius.md,

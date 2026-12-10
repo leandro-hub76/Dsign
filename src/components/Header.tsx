@@ -31,12 +31,20 @@ export default function Header() {
       />
 
       <View style={styles.stats}>
-        <View style={styles.pill}>
+        <View
+          style={styles.pill}
+          accessible
+          accessibilityLabel={`Racha de ${streak} ${streak === 1 ? 'día' : 'días'}`}
+        >
           <Ionicons name="water" size={20} color="#FFFFFF" />
           <Text style={styles.pillNumber}>{streak}</Text>
         </View>
 
-        <View style={styles.pill}>
+        <View
+          style={styles.pill}
+          accessible
+          accessibilityLabel={`Vidas: ${hearts.length}`}
+        >
           {hearts.map((heart) => (
             <Ionicons
               key={heart}
@@ -56,6 +64,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: theme.spacing.sm,
   },
   logo: {
     width: 58,
@@ -69,7 +79,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    height: 36,
+    minHeight: 36,
     paddingHorizontal: theme.spacing.sm,
     borderRadius: theme.radius.full,
     backgroundColor: theme.colors.primary,

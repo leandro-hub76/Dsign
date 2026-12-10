@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: theme.colors.track,
   },
-  badgeText: { fontSize: 9, fontWeight: 'bold', color: theme.colors.text },
+  badgeText: { fontSize: theme.text.caption, fontWeight: 'bold', color: theme.colors.text },
   texts: { gap: 2 },
   title: { fontSize: theme.text.subtitle, fontWeight: 'bold', color: theme.colors.text },
   meta: { fontSize: theme.text.caption, color: theme.colors.textSecondary },

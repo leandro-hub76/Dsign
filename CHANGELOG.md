@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.0] 
+
+### Mejoras
+
+- Accesibilidad: todos los elementos tocables tienen etiqueta y rol para el lector de pantalla (incluida la barra de pestañas), el progreso y las vidas del quiz se anuncian en voz alta, los botones miden al menos 48 dp, ningún texto baja de 12 y los diseños con alturas fijas se adaptan a la letra grande del celular. ([Issue #37](https://github.com/leandro-hub76/Dsign/issues/37))
+
 ## [1.3.0]
 
 ### Mejoras

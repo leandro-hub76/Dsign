@@ -81,6 +81,7 @@ export default function SettingsRow({
 
 const styles = StyleSheet.create({
   row: {
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.sm,

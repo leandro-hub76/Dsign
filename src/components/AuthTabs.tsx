@@ -18,6 +18,9 @@ export default function AuthTabs({ mode, onChange }: Props) {
           key={tab.id}
           style={[styles.tab, tab.id === mode && styles.tabActive]}
           onPress={() => onChange(tab.id)}
+          accessibilityRole="tab"
+          accessibilityLabel={tab.label}
+          accessibilityState={{ selected: tab.id === mode }}
         >
           <Text style={styles.label}>{tab.label}</Text>
         </Pressable>
@@ -35,6 +38,8 @@ const styles = StyleSheet.create({
   tab: {
     flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 48,
     paddingVertical: theme.spacing.md,
     borderRadius: theme.radius.full,
   },

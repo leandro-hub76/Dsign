@@ -9,6 +9,8 @@ type Props = {
 };
 
 export default function WeekCard({ activity }: Props) {
+  const practicedDays = activity.filter(Boolean).length;
+
   return (
     <View style={styles.card}>
       <View style={styles.heading}>
@@ -18,7 +20,11 @@ export default function WeekCard({ activity }: Props) {
         </Text>
       </View>
 
-      <View style={styles.row}>
+      <View
+        style={styles.row}
+        accessible
+        accessibilityLabel={`Esta semana practicaste ${practicedDays} de 7 días`}
+      >
         {letters.map((letter, index) => (
           <View key={index} style={styles.day}>
             <View
@@ -28,6 +34,7 @@ export default function WeekCard({ activity }: Props) {
               ]}
             >
               <Text
+                maxFontSizeMultiplier={1.3}
                 style={[
                   styles.chipText,
                   activity[index] && styles.chipTextActive,

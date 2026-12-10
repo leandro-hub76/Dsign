@@ -14,6 +14,8 @@ export default function SearchBar({ value, onChange }: Props) {
         onChangeText={onChange}
         placeholder="Buscar cursos, lecciones..."
         placeholderTextColor={theme.colors.textSecondary}
+        accessibilityLabel="Buscar cursos y lecciones"
+        accessibilityRole="search"
       />
     </View>
   );
@@ -24,7 +26,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.sm,
-    height: 44,
+    minHeight: 48,
     paddingHorizontal: theme.spacing.md,
     borderRadius: theme.radius.lg,
     backgroundColor: theme.colors.card,

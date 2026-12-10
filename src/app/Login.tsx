@@ -176,7 +176,12 @@ export default function Login() {
           {notice !== '' && <Text style={styles.notice}>{notice}</Text>}
           {errors.form && <Text style={styles.formError}>{errors.form}</Text>}
 
-          <Pressable style={styles.submit} onPress={handleSubmit}>
+          <Pressable
+            style={styles.submit}
+            onPress={handleSubmit}
+            accessibilityRole="button"
+            accessibilityLabel={isRegister ? 'Registrarse' : 'Iniciar sesión'}
+          >
             <Text style={styles.submitText}>{isRegister ? 'Registrarse' : 'Iniciar sesión'}</Text>
           </Pressable>
 
@@ -188,10 +193,18 @@ export default function Login() {
                 <View style={styles.line} />
               </View>
               <View style={styles.socialRow}>
-                <Pressable style={styles.socialButton}>
+                <Pressable
+                  style={styles.socialButton}
+                  accessibilityRole="button"
+                  accessibilityLabel="Continuar con Apple"
+                >
                   <Text style={styles.socialText}>Apple</Text>
                 </Pressable>
-                <Pressable style={styles.socialButton}>
+                <Pressable
+                  style={styles.socialButton}
+                  accessibilityRole="button"
+                  accessibilityLabel="Continuar con Google"
+                >
                   <Text style={styles.socialText}>Google</Text>
                 </Pressable>
               </View>
@@ -222,6 +235,8 @@ const styles = StyleSheet.create({
   submit: {
     alignSelf: 'center',
     minWidth: 210,
+    minHeight: 48,
+    justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: theme.spacing.md,
     borderRadius: theme.radius.full,
@@ -235,6 +250,8 @@ const styles = StyleSheet.create({
   socialRow: { flexDirection: 'row', gap: theme.spacing.sm },
   socialButton: {
     flex: 1,
+    minHeight: 48,
+    justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: theme.spacing.md,
     borderRadius: theme.radius.full,

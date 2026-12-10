@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    flexWrap: 'wrap',
     gap: 5,
   },
 
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
   },
 
   label: {
-    fontSize: 10,
+    fontSize: theme.text.caption,
     fontWeight: 'bold',
     textAlign: 'center',
     letterSpacing: 0.5,
