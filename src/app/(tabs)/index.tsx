@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import Head from 'expo-router/head';
 import ContinueCard from '../../components/ContinueCard';
 import Header from '../../components/Header';
@@ -17,9 +18,15 @@ import LevelCard from '../../components/LevelCard';
 import ProgressRow from '../../components/ProgressRow';
 import StatBox from '../../components/StatBox';
 import WeekCard from '../../components/WeekCard';
-import { theme } from '../../constants/theme';
-import { LessonResult, loadResults, loadSession, User } from '../../storage/data';
 import { lessons } from '../../storage/lessons';
+import { theme } from '../../constants/theme';
+import {
+  hasSeenOnboarding,
+  LessonResult,
+  loadResults,
+  loadSession,
+  User,
+} from '../../storage/data';
 import { getSummary } from '../../storage/progress';
 
 const enter = (index: number) =>
@@ -40,6 +47,7 @@ export default function Home() {
 
   const summary = getSummary(results);
 
+  // La lección que se anuncia es la misma que abre /lesson
   const lastLessonId = results[0]?.lessonId;
   const nextLesson =
     lessons.find((lesson) => lesson.id === lastLessonId) ?? lessons[0];
@@ -79,7 +87,9 @@ export default function Home() {
         const session = await loadSession();
 
         if (session === null) {
-          router.replace('/Login');
+          // Primera vez: onboarding. Después: directo a Login
+          const seen = await hasSeenOnboarding();
+          router.replace(seen ? '/Login' : '/onboarding');
           return;
         }
 
@@ -118,6 +128,7 @@ export default function Home() {
           </Text>
         </Animated.View>
 
+        {/* NIVEL */}
         <Animated.View entering={enter(2)}>
           <LevelCard
             level={summary.level}
@@ -125,6 +136,7 @@ export default function Home() {
           />
         </Animated.View>
 
+        {/* CONTINUAR LECCIÓN */}
         <Animated.View entering={enter(3)}>
           <ContinueCard
             symbol={nextLesson.symbol}
@@ -137,6 +149,7 @@ export default function Home() {
           />
         </Animated.View>
 
+        {/* ESTADÍSTICAS */}
         <Animated.View
           entering={enter(4)}
           style={styles.statsRow}
@@ -152,10 +165,12 @@ export default function Home() {
           ))}
         </Animated.View>
 
+        {/* ACTIVIDAD SEMANAL */}
         <Animated.View entering={enter(5)}>
           <WeekCard activity={summary.week} />
         </Animated.View>
 
+        {/* CURSOS EN PROGRESO */}
         <View style={styles.section}>
 
           <Animated.View entering={enter(6)}>

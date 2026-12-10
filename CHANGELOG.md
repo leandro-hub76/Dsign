@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0]
+
+### Mejoras
+
+- Se agregó un recorrido de bienvenida de 3 pantallas (lecciones, racha y corazones) con indicador de progreso y botón «Saltar». Aparece solo la primera vez que se abre la app; Login y registro no cambian. ([Issue #49](https://github.com/leandro-hub76/Dsign/issues/49))
+
 ## [1.2.0] 
 
 ### Mejoras
