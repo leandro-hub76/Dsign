@@ -1,9 +1,9 @@
 import { calculateStreak, formatDate, LessonResult, today } from './data';
 
-// Reglas del progreso (un solo lugar para que Inicio y Perfil usen lo mismo)
-export const XP_PER_CORRECT = 10; // cada respuesta correcta da 10 XP
-export const XP_PER_LEVEL = 100; // cada 100 XP se sube de nivel
-export const LEVEL_STEPS = 5; // diamantes que muestra la tarjeta de nivel
+
+export const XP_PER_CORRECT = 10; 
+export const XP_PER_LEVEL = 100;
+export const LEVEL_STEPS = 5; 
 
 export const courseNames: Record<string, string> = {
   color: 'Color',
@@ -12,7 +12,7 @@ export const courseNames: Record<string, string> = {
 export type CourseProgress = {
   id: string;
   name: string;
-  progress: number; // porcentaje de aciertos del curso
+  progress: number; 
 };
 
 export type Summary = {
@@ -22,7 +22,7 @@ export type Summary = {
   level: number;
   filled: number;
   monthLessons: number;
-  week: boolean[]; // lunes a domingo de la semana actual
+  week: boolean[]; 
   courses: CourseProgress[];
 };
 
@@ -34,7 +34,7 @@ function sumXp(results: LessonResult[]) {
   return results.reduce((sum, result) => sum + xpOf(result), 0);
 }
 
-// Fechas (YYYY-MM-DD) de lunes a domingo de esta semana
+
 function currentWeek(): string[] {
   const now = new Date();
   const sinceMonday = (now.getDay() + 6) % 7;

@@ -1,4 +1,3 @@
-
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -39,7 +38,7 @@ export default function Header() {
           accessible
           accessibilityLabel={`Racha de ${streak} ${streak === 1 ? 'día' : 'días'}`}
         >
-          <Ionicons name="water" size={20} color={theme.colors.textMuted} />
+          <Ionicons name="flame" size={20} color={theme.colors.textMuted} />
           <Text style={styles.pillNumber}>{streak}</Text>
         </View>
 

@@ -11,7 +11,7 @@ import {
 import { useColorScheme } from 'react-native';
 import { darkTheme, lightTheme, Theme } from '../constants/theme';
 
-// 'system' sigue la configuración del celular; 'light' y 'dark' la fuerzan
+
 export type ThemeMode = 'system' | 'light' | 'dark';
 
 const STORAGE_KEY = 'dsign-theme-mode';
@@ -35,7 +35,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>('system');
   const [loaded, setLoaded] = useState(false);
 
-  // Se lee la preferencia guardada una sola vez al abrir la app
+
   useEffect(() => {
     async function fetchMode() {
       try {
@@ -44,7 +44,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
           setModeState(saved);
         }
       } catch {
-        // Sin preferencia guardada: se sigue el sistema
+
       }
       setLoaded(true);
     }
@@ -64,7 +64,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [isDark, mode, setMode]
   );
 
-  // Evita un destello del tema equivocado mientras se lee la preferencia
+
   if (!loaded) return null;
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
@@ -79,7 +79,6 @@ export function useThemeMode() {
   return { isDark, mode, setMode };
 }
 
-// Crea los estilos del componente con los colores del tema activo
 export function useStyles<T>(createStyles: (theme: Theme) => T): T {
   const theme = useTheme();
   return useMemo(() => createStyles(theme), [createStyles, theme]);

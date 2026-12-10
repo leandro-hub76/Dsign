@@ -4,18 +4,22 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Theme } from '../constants/theme';
 import { useStyles, useTheme } from '../context/ThemeContext';
-import { loadSession, User } from '../storage/data';
+import { loadResults, loadSession, User } from '../storage/data';
+import { getSummary } from '../storage/progress';
 
 export default function ProfileInfo() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const [user, setUser] = useState<User | null>(null);
+  const [level, setLevel] = useState(1);
 
   useFocusEffect(
     useCallback(() => {
       async function fetchUser() {
         const session = await loadSession();
         setUser(session);
+        // Mismo cálculo de nivel que usa Inicio
+        setLevel(getSummary(await loadResults()).level);
       }
       fetchUser();
     }, [])
@@ -32,7 +36,7 @@ export default function ProfileInfo() {
           <Text style={styles.tagText}>{user ? user.username.toUpperCase() : ''}</Text>
         </View>
         <View style={styles.tag}>
-          <Text style={styles.tagText}>NIVEL 5</Text>
+          <Text style={styles.tagText}>NIVEL {level}</Text>
         </View>
       </View>
 

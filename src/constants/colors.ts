@@ -1,4 +1,4 @@
-// Paleta modo claro. Todos los colores de la app viven aquí (nunca en los componentes).
+// Paleta modo claro. 
 export const lightColors = {
   background: '#FFFFFF',
   card: '#F2F4EA',
@@ -7,16 +7,16 @@ export const lightColors = {
   text: '#333B27',
   border: '#4ADE80',
 
-  // Texto sobre botones primarios (Button, pestaña activa, etc.)
+
   onPrimary: '#FFFFFF',
-  // Texto e iconos sobre tarjetas de curso (courseCard) y píldoras
+
   textMuted: '#FFFFFF',
   textMutedSoft: '#F2F4EA',
   textSecondary: '#626A55',
 
-  // Tarjetas de cursos, píldoras y contenedores verdes
+
   courseCard: '#4F5D39',
-  // Campos de formulario
+
   field: '#AAB09F',
 
   tabBarBackground: '#FFFFFF',
