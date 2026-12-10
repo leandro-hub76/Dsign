@@ -1,4 +1,3 @@
-
 import Feather from '@expo/vector-icons/Feather';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
@@ -21,11 +20,10 @@ import LessonCard from '../../components/LessonCard';
 import SearchBar from '../../components/SearchBar';
 import { Theme } from '../../constants/theme';
 import { useStyles, useTheme } from '../../context/ThemeContext';
-// ANIMACIÓN FADE IN
+
 const enter = (index: number) =>
   FadeInDown.delay(index * 100).duration(450);
 
-// CATEGORÍAS
 const getCategoryRows = (theme: Theme) => [
   [
     {
@@ -103,7 +101,6 @@ const getCategoryRows = (theme: Theme) => [
   ],
 ];
 
-// TIPO DE CURSO
 type Course = {
   id: string;
   title: string;
@@ -113,7 +110,6 @@ type Course = {
   icon?: ReactNode;
 };
 
-// CURSOS
 const getCourses = (theme: Theme): Course[] => [
   {
     id: 'color-theory',
@@ -161,7 +157,6 @@ const getCourses = (theme: Theme): Course[] => [
   },
 ];
 
-// PANTALLA EXPLORAR
 export default function Explore() {
   const styles = useStyles(createStyles);
 
@@ -170,10 +165,8 @@ export default function Explore() {
   const categoryRows = getCategoryRows(theme);
   const courses = getCourses(theme);
 
-  // COMPROBAR SI EL USUARIO ESTÁ BUSCANDO
   const isSearching = query.trim() !== '';
 
-  // FILTRAR CURSOS
   const filtered = courses.filter((course) =>
     course.title
       .toLowerCase()
@@ -198,12 +191,10 @@ export default function Explore() {
         showsVerticalScrollIndicator={false}
       >
 
-        {/* HEADER */}
         <Animated.View entering={enter(0)}>
           <Header />
         </Animated.View>
 
-        {/* BUSCADOR */}
         <Animated.View entering={enter(1)}>
           <SearchBar
             value={query}
@@ -211,7 +202,6 @@ export default function Explore() {
           />
         </Animated.View>
 
-        {/* CATEGORÍAS */}
         {!isSearching && (
           <View style={styles.section}>
 
@@ -246,7 +236,6 @@ export default function Explore() {
           </View>
         )}
 
-        {/* CURSOS POPULARES */}
         <View style={styles.section}>
 
           <Animated.View
@@ -262,7 +251,6 @@ export default function Explore() {
             </Text>
           </Animated.View>
 
-          {/* LISTA DE CURSOS */}
           {filtered.map((course, index) => (
             <Animated.View
               key={course.id}
@@ -290,7 +278,6 @@ export default function Explore() {
             </Animated.View>
           ))}
 
-          {/* SIN RESULTADOS */}
           {filtered.length === 0 && (
             <Animated.View entering={FadeInDown}>
               <Text style={styles.empty}>
@@ -306,7 +293,6 @@ export default function Explore() {
   );
 }
 
-// ESTILOS
 const createStyles = (theme: Theme) =>
   StyleSheet.create({
 

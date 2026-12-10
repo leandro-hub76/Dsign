@@ -12,7 +12,6 @@ function RootStack() {
       <Stack
         screenOptions={{
           headerShown: false,
-          // Evita el destello blanco al navegar entre pantallas en modo oscuro
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       />

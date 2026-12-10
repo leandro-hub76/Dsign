@@ -1,4 +1,3 @@
-
 import { StyleSheet, Text, View } from 'react-native';
 import { Theme } from '../constants/theme';
 import { useStyles } from '../context/ThemeContext';

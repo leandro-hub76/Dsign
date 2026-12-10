@@ -1,4 +1,3 @@
-
 import { router, useFocusEffect } from 'expo-router';
 import Head from 'expo-router/head';
 import { useCallback, useState } from 'react';

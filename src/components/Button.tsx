@@ -1,4 +1,3 @@
-
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { Theme } from '../constants/theme';
 import { useStyles } from '../context/ThemeContext';
